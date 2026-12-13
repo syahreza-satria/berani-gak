@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAction } from "@/hooks/use-action";
 import { useSessionDetail } from "@/hooks/use-data";
+import { playSfx } from "@/infrastructure/audio/engine";
 import type { PlayerStats } from "@/modules/history/stats";
 import { playerFormSchema } from "@/modules/players/schemas";
 import { services } from "@/modules/services";
@@ -25,10 +26,11 @@ function AddPlayerForm() {
 
   const submit = handleSubmit(async ({ name }) => {
     if (await run(() => services.players.addPlayer(name))) {
+      playSfx("join");
       reset();
       setFocus("name");
     }
-  });
+  }, () => playSfx("error"));
 
   return (
     <form onSubmit={submit} noValidate>
@@ -113,11 +115,20 @@ function PlayerRow({ stats, showStats }: { stats: PlayerStats; showStats: boolea
             description="Dia tidak ikut diacak lagi. Riwayatnya tetap tersimpan dan bisa dimasukkan kembali."
             confirmLabel="Keluarkan"
             destructive
-            onConfirm={() => run(() => services.players.deactivatePlayer(player.id))}
+            onConfirm={async () => {
+              if (await run(() => services.players.deactivatePlayer(player.id))) playSfx("leave");
+            }}
           />
         </>
       ) : (
-        <Button variant="outline" size="sm" onClick={() => run(() => services.players.reactivatePlayer(player.id))}>
+        <Button
+          data-sfx="none"
+          variant="outline"
+          size="sm"
+          onClick={async () => {
+            if (await run(() => services.players.reactivatePlayer(player.id))) playSfx("join");
+          }}
+        >
           <RotateCcw /> Ajak lagi
         </Button>
       )}

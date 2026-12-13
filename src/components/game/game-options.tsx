@@ -43,6 +43,7 @@ export function GameOptions({ session }: { session: GameSession }) {
               )}
             >
               <input
+                data-sfx={level}
                 type="radio"
                 name="difficulty"
                 value={level}

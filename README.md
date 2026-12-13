@@ -11,7 +11,7 @@ The interface and built-in cards are in Indonesian.
 - Players can join, leave (soft removal) and come back while a game is running.
 - The running turn survives a refresh or a closed tab.
 - Game history and per-player statistics.
-- Background music and sound effects, synthesized in the browser (no audio files), with a mute button.
+- Background music and sound effects (taps, typing, category choices, page changes, dialogs and every game moment), synthesized in the browser (no audio files), with a mute button.
 - Card and category management, with built-in cards protected from deletion.
 - JSON backup and restore (merge or replace).
 - Installable PWA that works with no internet after the first load.

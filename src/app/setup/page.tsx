@@ -20,6 +20,7 @@ import { APP_CONFIG } from "@/config/app";
 import { useAction } from "@/hooks/use-action";
 import { useCategories, useOpenSession, useSessionDetail } from "@/hooks/use-data";
 import { sessionNameSchema } from "@/modules/sessions/schemas";
+import { playSfx } from "@/infrastructure/audio/engine";
 import { services } from "@/modules/services";
 import type { GameSession } from "@/modules/sessions/types";
 
@@ -74,8 +75,10 @@ function SetupForm({ session, onStarting }: { session: GameSession; onStarting: 
 
   const start = async () => {
     onStarting(true);
-    if (await run(() => services.game.startGame(session.id))) router.push("/game/");
-    else onStarting(false);
+    if (await run(() => services.game.startGame(session.id))) {
+      playSfx("start");
+      router.push("/game/");
+    } else onStarting(false);
   };
 
   return (
@@ -97,6 +100,7 @@ function SetupForm({ session, onStarting }: { session: GameSession; onStarting: 
           </p>
         )}
         <Button
+          data-sfx="none"
           size="lg"
           className="w-full"
           onClick={start}

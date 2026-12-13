@@ -3,7 +3,7 @@
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
-import { overlayStyles, panelStyles } from "./dialog";
+import { overlayStyles, panelSounds, panelStyles } from "./dialog";
 
 export const AlertDialog = AlertDialogPrimitive.Root;
 export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
@@ -17,7 +17,7 @@ export function AlertDialogContent({
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay className={overlayStyles} />
-      <AlertDialogPrimitive.Content className={cn(panelStyles, "max-w-md", className)} {...props} />
+      <AlertDialogPrimitive.Content className={cn(panelStyles, "max-w-md", className)} {...panelSounds} {...props} />
     </AlertDialogPrimitive.Portal>
   );
 }

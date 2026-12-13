@@ -53,3 +53,28 @@ test("effects play on their own when music is off", async ({ page }) => {
   await page.getByRole("switch", { name: "Efek suara" }).click();
   await expect.poll(notes).toBeGreaterThan(before);
 });
+
+test("typing, choosing categories, dialogs and page changes each make a sound", async ({ page }) => {
+  const errors = watchErrors(page);
+  const notes = await countNotes(page);
+  await page.goto("/settings/");
+  await page.getByRole("switch", { name: "Musik latar" }).click(); // effects only
+  await expect(page.getByRole("switch", { name: "Musik latar" })).not.toBeChecked();
+
+  /** Runs an action and waits for it to ask for at least one more note. */
+  const sounds = async (action: () => Promise<unknown>) => {
+    await page.waitForTimeout(400);
+    const before = await notes();
+    await action();
+    await expect.poll(notes).toBeGreaterThan(before);
+  };
+
+  await sounds(() => page.getByRole("link", { name: "Kembali" }).click());
+  await sounds(() => page.getByRole("link", { name: "Mulai Permainan Baru" }).click());
+  await sounds(() => page.getByRole("textbox", { name: "Nama pemain" }).pressSequentially("Ani"));
+  await sounds(() => page.getByRole("button", { name: "Tambah" }).click());
+  await sounds(() => page.getByRole("button", { name: "Lucu", exact: true }).click());
+  await sounds(() => page.getByRole("button", { name: "Keluarkan Ani" }).click());
+  await sounds(() => page.getByRole("button", { name: "Batal" }).click());
+  expect(errors).toEqual([]);
+});

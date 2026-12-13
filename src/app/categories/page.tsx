@@ -19,6 +19,7 @@ import { useCategories, useContents } from "@/hooks/use-data";
 import { cn } from "@/lib/utils";
 import { categoryInputSchema } from "@/modules/categories/schemas";
 import type { Category } from "@/modules/categories/types";
+import { playSfx } from "@/infrastructure/audio/engine";
 import { services } from "@/modules/services";
 
 const SWATCHES = ["#2563eb", "#db2777", "#f59e0b", "#7c3aed", "#ea580c", "#0d9488", "#dc2626", "#16a34a"];
@@ -49,7 +50,7 @@ function CategoryForm({ category, onSaved }: { category: Category | null; onSave
       category ? "Kategori diperbarui." : "Kategori ditambahkan.",
     );
     if (saved) onSaved();
-  });
+  }, () => playSfx("error"));
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">

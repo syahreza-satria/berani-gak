@@ -14,6 +14,7 @@ import type { Category } from "@/modules/categories/types";
 import { contentInputSchema } from "@/modules/content/schemas";
 import type { Content } from "@/modules/content/types";
 import { DIFFICULTIES, GAME_TYPES } from "@/modules/game/types";
+import { playSfx } from "@/infrastructure/audio/engine";
 import { services } from "@/modules/services";
 
 function Field({ label, error, children }: { label: string; error?: string; children: (id: string) => ReactNode }) {
@@ -66,7 +67,7 @@ export function ContentForm({
       content ? "Kartu diperbarui." : "Kartu ditambahkan.",
     );
     if (saved) onSaved();
-  });
+  }, () => playSfx("error"));
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">

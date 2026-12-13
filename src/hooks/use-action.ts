@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { toast } from "sonner";
+import { playSfx } from "@/infrastructure/audio/engine";
 import { errorMessage } from "@/lib/errors";
 import { useUiStore } from "@/modules/game/stores/ui-store";
 
@@ -16,10 +17,14 @@ export function useAction() {
       setBusy(true);
       try {
         await work();
-        if (success) toast.success(success);
+        if (success) {
+          toast.success(success);
+          playSfx("success");
+        }
         return true;
       } catch (error) {
         toast.error(errorMessage(error));
+        playSfx("error");
         return false;
       } finally {
         setBusy(false);

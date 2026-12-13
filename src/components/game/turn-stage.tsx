@@ -2,7 +2,7 @@
 
 import { ArrowRight, Check, Dice5, Hand, MessageCircleQuestion, RefreshCw, SearchX, SkipForward, Zap } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { APP_CONFIG } from "@/config/app";
@@ -44,6 +44,7 @@ function TypeButton({ type, onClick, disabled }: { type: GameType; onClick: () =
   const Icon = type === "truth" ? MessageCircleQuestion : Zap;
   return (
     <Button
+      data-sfx="none"
       variant={type}
       onClick={onClick}
       disabled={disabled}
@@ -81,7 +82,7 @@ export function TurnStage({ session, players }: { session: GameSession; players:
   };
 
   const choose = async (next: GameType) => {
-    if (await run(() => services.game.chooseType(next))) playSfx("choose");
+    if (await run(() => services.game.chooseType(next))) playSfx(next);
   };
 
   const reveal = () =>
@@ -106,8 +107,13 @@ export function TurnStage({ session, players }: { session: GameSession; players:
   };
 
   const change = async () => {
-    if (await run(() => services.game.changeContent())) playSfx("reveal");
+    if (await run(() => services.game.changeContent())) playSfx("shuffle");
   };
+
+  const showsLock = truthLocked && phase === "choosing_type" && !spinning;
+  useEffect(() => {
+    if (showsLock) playSfx("locked");
+  }, [showsLock]);
 
   if (spinning) return <PlayerSpinner names={activeNames} onDone={stopSpinning} />;
 
@@ -158,6 +164,7 @@ export function TurnStage({ session, players }: { session: GameSession; players:
             />
           ) : (
             <motion.button
+              data-sfx="none"
               type="button"
               onClick={reveal}
               disabled={busy}
@@ -172,6 +179,7 @@ export function TurnStage({ session, players }: { session: GameSession; players:
             </motion.button>
           )}
           <Button
+            data-sfx="none"
             variant="outline"
             className="w-full"
             onClick={() => choose(type === "truth" ? "dare" : "truth")}
@@ -186,14 +194,14 @@ export function TurnStage({ session, players }: { session: GameSession; players:
         <div className="my-auto space-y-4">
           <ChallengeCard type={type} snapshot={snapshot} />
           <div className="grid grid-cols-2 gap-3">
-            <Button variant="success" size="lg" onClick={complete} disabled={busy}>
+            <Button data-sfx="none" variant="success" size="lg" onClick={complete} disabled={busy}>
               <Check /> Selesai
             </Button>
-            <Button variant="secondary" size="lg" onClick={skip} disabled={busy}>
+            <Button data-sfx="none" variant="secondary" size="lg" onClick={skip} disabled={busy}>
               <SkipForward /> Skip
             </Button>
           </div>
-          <Button variant="ghost" className="w-full" onClick={change} disabled={busy}>
+          <Button data-sfx="none" variant="ghost" className="w-full" onClick={change} disabled={busy}>
             <RefreshCw /> Ganti kartu
           </Button>
         </div>
