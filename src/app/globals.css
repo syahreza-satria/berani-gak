@@ -103,3 +103,51 @@
     translate: 0 0.75rem;
   }
 }
+
+/*
+ * SweetAlert2 popups in the app's look. Its own styles have near-zero
+ * specificity but are unlayered, so these stay outside Tailwind's layers too.
+ */
+.swal-app.swal2-popup {
+  border: 2px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+.swal-app .swal2-title {
+  color: var(--foreground);
+  font-family: var(--font-heading), sans-serif;
+}
+
+.swal-app .swal-app-card {
+  width: min(14rem, 60%);
+  height: auto;
+}
+
+.swal-app-button {
+  min-height: 3rem;
+  margin: 0.375rem;
+  padding: 0 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.swal-app-button:focus-visible {
+  outline: 4px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.swal-app-confirm {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.swal-app-cancel {
+  border-color: var(--input);
+  background: var(--card);
+  color: var(--foreground);
+}

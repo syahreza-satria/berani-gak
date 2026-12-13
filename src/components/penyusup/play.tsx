@@ -2,23 +2,17 @@
 
 import { Eye, EyeOff, RotateCcw, Vote } from "lucide-react";
 import { useState } from "react";
-import { celebrate } from "@/components/game/celebrate";
-import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useAction } from "@/hooks/use-action";
 import { playSfx } from "@/infrastructure/audio/engine";
-import { speakingOrder, wordFor, type Role, type Round } from "@/modules/penyusup/engine";
+import { speakingOrder, wordFor, type Round } from "@/modules/penyusup/engine";
 import { services } from "@/modules/services";
-import { ROLE_LABEL, RoleCard } from "./role-card";
+import { announceElimination, announceGuess, confirmAction } from "./alerts";
+import { ROLE_LABEL, RoleCard, WINNER_TEXT } from "./role-card";
 
-const WINNER_TEXT: Record<Role, string> = {
-  warga: "Civilian menang! 🎉",
-  penyusup: "Undercover menang! 🕵️",
-  buta: "Mr. White menang! 🙈",
-};
 
 /** Keeps a word off the screen until its owner asks for it. */
 function SecretWord({ name, word, onHide }: { name: string; word: string | null; onHide: () => void }) {
@@ -127,20 +121,21 @@ function LastOut({ game }: { game: Round }) {
   );
 }
 
-function announce(game: Round) {
-  if (game.phase !== "finished") return;
-  celebrate();
-  playSfx("complete");
-}
-
 function Discussion({ game }: { game: Round }) {
   const { run, busy } = useAction();
-  const vote = (index: number) =>
-    run(async () => {
-      const next = await services.penyusup.eliminate(index);
-      playSfx("leave");
-      announce(next);
+  const vote = async (index: number) => {
+    const confirmed = await confirmAction({
+      title: `Keluarkan ${game.seats[index].name}?`,
+      text: "Perannya akan diumumkan ke semua.",
+      confirm: "Keluarkan",
     });
+    if (!confirmed) return;
+    await run(async () => {
+      const next = await services.penyusup.eliminate(index);
+      playSfx(next.winner ? "complete" : "leave");
+      announceElimination(next);
+    });
+  };
 
   return (
     <>
@@ -157,18 +152,15 @@ function Discussion({ game }: { game: Round }) {
               <span className="min-w-0 flex-1 truncate font-bold">
                 {position + 1}. {game.seats[i].name}
               </span>
-              <ConfirmDialog
-                trigger={
-                  <Button variant="outline" size="sm" disabled={busy} aria-label={`Pilih ${game.seats[i].name}`}>
-                    <Vote /> Pilih
-                  </Button>
-                }
-                title={`Keluarkan ${game.seats[i].name}?`}
-                description="Perannya akan diumumkan ke semua."
-                confirmLabel="Keluarkan"
-                destructive
-                onConfirm={() => vote(i)}
-              />
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                aria-label={`Pilih ${game.seats[i].name}`}
+                onClick={() => vote(i)}
+              >
+                <Vote /> Pilih
+              </Button>
             </li>
           ))}
         </ol>
@@ -191,7 +183,11 @@ function Guess({ game }: { game: Round }) {
           className="space-y-2"
           onSubmit={(event) => {
             event.preventDefault();
-            void run(async () => announce(await services.penyusup.guess(word)));
+            void run(async () => {
+              const next = await services.penyusup.guess(word);
+              playSfx(next.winner ? "complete" : "error");
+              announceGuess(next);
+            });
           }}
         >
           <Input
@@ -244,6 +240,14 @@ function Result({ game }: { game: Round }) {
 
 export function PenyusupPlay({ game }: { game: Round }) {
   const { run } = useAction();
+  const cancel = async () => {
+    const confirmed = await confirmAction({
+      title: "Batalkan permainan ini?",
+      text: "Kata dan peran dibuang. Daftar pemain tetap tersimpan.",
+      confirm: "Batalkan",
+    });
+    if (confirmed) await run(() => services.penyusup.quit());
+  };
   if (game.phase === "finished") return <Result game={game} />;
 
   return (
@@ -251,18 +255,9 @@ export function PenyusupPlay({ game }: { game: Round }) {
       {game.phase === "dealing" && <Deal game={game} />}
       {game.phase === "discussing" && <Discussion game={game} />}
       {game.phase === "guessing" && <Guess game={game} />}
-      <ConfirmDialog
-        trigger={
-          <Button variant="ghost" className="w-full">
-            Batalkan permainan
-          </Button>
-        }
-        title="Batalkan permainan ini?"
-        description="Kata dan peran dibuang. Daftar pemain tetap tersimpan."
-        confirmLabel="Batalkan"
-        destructive
-        onConfirm={() => run(() => services.penyusup.quit())}
-      />
+      <Button variant="ghost" className="w-full" onClick={cancel}>
+        Batalkan permainan
+      </Button>
     </>
   );
 }

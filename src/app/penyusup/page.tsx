@@ -1,6 +1,8 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
+import { useEffect } from "react";
+import { closeAlerts } from "@/components/penyusup/alerts";
 import { PageShell } from "@/components/layout/page-shell";
 import { PenyusupPlay } from "@/components/penyusup/play";
 import { PenyusupSetup } from "@/components/penyusup/setup";
@@ -13,6 +15,7 @@ export default function PenyusupPage() {
     game: await services.penyusup.getGame(),
     names: await services.penyusup.getNames(),
   }));
+  useEffect(() => () => closeAlerts(), []);
 
   return (
     <PageShell title="Undercover" actions={<SoundToggle />}>

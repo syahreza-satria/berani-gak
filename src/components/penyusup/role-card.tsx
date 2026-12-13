@@ -4,10 +4,16 @@ import { cn } from "@/lib/utils";
 
 export const ROLE_LABEL: Record<Role, string> = { warga: "Civilian", penyusup: "Undercover", buta: "Mr. White" };
 
-const ROLE_ART: Record<Role, string> = {
+export const ROLE_ART: Record<Role, string> = {
   warga: "/roles/civilian.webp",
   penyusup: "/roles/undercover.webp",
   buta: "/roles/mr-white.webp",
+};
+
+export const WINNER_TEXT: Record<Role, string> = {
+  warga: "Civilian menang! 🎉",
+  penyusup: "Undercover menang! 🕵️",
+  buta: "Mr. White menang! 🙈",
 };
 
 /** Pass `decorative` where the role is already written next to the card. */

@@ -31,7 +31,13 @@ test("plays a game of Undercover, surviving a refresh", async ({ page }) => {
 
   const odd = words.findIndex((word) => words.filter((other) => other === word).length === 1);
   await page.getByRole("button", { name: `Pilih ${names[odd]}` }).click();
-  await page.getByRole("button", { name: "Keluarkan", exact: true }).click();
+  const popup = page.getByRole("dialog");
+  await expect(popup).toContainText(`Keluarkan ${names[odd]}?`);
+  await popup.getByRole("button", { name: "Keluarkan", exact: true }).click();
+  await expect(popup).toContainText("Civilian menang!");
+  await expect(popup.getByRole("img", { name: "Kartu Undercover" })).toBeVisible();
+  await popup.getByRole("button", { name: "Oke" }).click();
+  await expect(popup).toHaveCount(0);
   await expect(page.getByText("Civilian menang!")).toBeVisible();
   await expect(page.getByRole("img", { name: "Kartu Undercover" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
