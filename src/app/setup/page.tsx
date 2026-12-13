@@ -128,7 +128,7 @@ export default function SetupPage() {
   }, [attempted, run]);
 
   return (
-    <PageShell title="Persiapan">
+    <PageShell title="Persiapan" back="/truth-or-dare/">
       {!session || starting ? (
         <Loading />
       ) : session.status === "playing" ? (

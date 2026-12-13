@@ -142,7 +142,7 @@ export default function ContentPage() {
 
   if (!contents || !categories) {
     return (
-      <PageShell title="Kartu">
+      <PageShell title="Kartu" back="/truth-or-dare/">
         <Loading />
       </PageShell>
     );
@@ -155,6 +155,7 @@ export default function ContentPage() {
 
   return (
     <PageShell
+      back="/truth-or-dare/"
       title="Kartu"
       actions={
         <Button size="sm" onClick={() => setDialog({ kind: "create" })} disabled={categories.length === 0}>

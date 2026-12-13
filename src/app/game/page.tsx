@@ -106,7 +106,7 @@ export default function GamePage() {
   };
 
   return (
-    <PageShell title={session?.name ?? APP_CONFIG.name} actions={<SoundToggle />}>
+    <PageShell back="/truth-or-dare/" title={session?.name ?? APP_CONFIG.name} actions={<SoundToggle />}>
       {ending || session === undefined ? (
         <Loading />
       ) : session === null ? (

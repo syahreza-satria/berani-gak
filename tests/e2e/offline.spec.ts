@@ -10,6 +10,7 @@ test("plays a whole game with no network after the first load", async ({ context
   await page.reload();
   await expect(page.getByText("Sedang offline", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Truth or Dare" }).click();
+  await page.getByRole("link", { name: "Mulai Permainan Baru" }).click();
   await addPlayers(page, ["Ani", "Budi"]);
   await page.getByRole("button", { name: "Mulai Main" }).click();
   await page.getByRole("button", { name: "Acak pemain" }).click();

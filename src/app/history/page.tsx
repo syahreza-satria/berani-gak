@@ -14,7 +14,7 @@ export default function HistoryPage() {
   const sessions = useSessionList();
 
   return (
-    <PageShell title="Riwayat Permainan">
+    <PageShell title="Riwayat Permainan" back="/truth-or-dare/">
       {!sessions ? (
         <Loading />
       ) : sessions.length === 0 ? (

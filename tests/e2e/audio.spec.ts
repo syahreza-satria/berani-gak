@@ -71,6 +71,7 @@ test("typing, choosing categories, dialogs and page changes each make a sound", 
 
   await sounds(() => page.getByRole("link", { name: "Kembali" }).click());
   await sounds(() => page.getByRole("link", { name: "Truth or Dare" }).click());
+  await sounds(() => page.getByRole("link", { name: "Mulai Permainan Baru" }).click());
   await sounds(() => page.getByRole("textbox", { name: "Nama pemain" }).pressSequentially("Ani"));
   await sounds(() => page.getByRole("button", { name: "Tambah" }).click());
   await sounds(() => page.getByRole("button", { name: "Lucu", exact: true }).click());

@@ -175,6 +175,7 @@ export default function CategoriesPage() {
 
   return (
     <PageShell
+      back="/truth-or-dare/"
       title="Kategori"
       actions={
         <Button size="sm" onClick={() => setEditing(null)}>

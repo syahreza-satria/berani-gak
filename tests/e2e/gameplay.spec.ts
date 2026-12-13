@@ -31,6 +31,7 @@ test("full game: play, refresh, end, review history", async ({ page }) => {
   await page.goto("/history/");
   await expect(page.getByText("2 giliran · 1 selesai · 1 dilewati")).toBeVisible();
   await page.goto("/");
+  await page.getByRole("link", { name: "Truth or Dare" }).click();
   await page.getByRole("link", { name: "Lanjutkan Permainan" }).click();
 
   await page.getByRole("button", { name: "Akhiri", exact: true }).click();
@@ -116,7 +117,7 @@ test("exports a backup and restores it with replace", async ({ page }) => {
   await page.getByRole("button", { name: "Cadangkan lalu ganti" }).click();
   await expect(page.getByText("Data diganti dengan cadangan.")).toBeVisible();
 
-  await page.goto("/");
+  await page.goto("/truth-or-dare/");
   await expect(page.getByRole("link", { name: "Lanjutkan Permainan" })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -124,7 +125,7 @@ test("exports a backup and restores it with replace", async ({ page }) => {
 test("no screen scrolls sideways on a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await startNewGame(page, ["Ani", "A very long player name that keeps going"]);
-  for (const path of ["/", "/game/", "/history/", "/content/", "/categories/", "/settings/"]) {
+  for (const path of ["/", "/truth-or-dare/", "/game/", "/history/", "/content/", "/categories/", "/settings/"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
