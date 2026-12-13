@@ -10,7 +10,7 @@ const audioPrefsSchema = z.object({
 
 export type AudioPrefs = z.infer<typeof audioPrefsSchema>;
 
-export const DEFAULT_AUDIO_PREFS: AudioPrefs = { music: true, sfx: true, musicVolume: 40 };
+export const DEFAULT_AUDIO_PREFS: AudioPrefs = { music: true, sfx: true, musicVolume: 75 };
 
 /** Stored or imported values are untrusted; anything odd falls back to the defaults. */
 export function parseAudioPrefs(value: unknown): AudioPrefs {

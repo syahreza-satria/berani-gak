@@ -14,6 +14,11 @@ test("plays a game of Undercover, surviving a refresh", async ({ page }) => {
     await page.getByRole("button", { name: "Tambah", exact: true }).click();
     await expect(roster.getByText(name)).toBeVisible();
   }
+  await page.getByRole("button", { name: "Selanjutnya" }).click();
+  await expect(page.getByRole("textbox", { name: "Nama pemain" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Ubah pemain" }).click();
+  await expect(roster.getByText("Citra")).toBeVisible();
+  await page.getByRole("button", { name: "Selanjutnya" }).click();
   await page.getByRole("button", { name: "Bagikan Kata" }).click();
 
   const words: string[] = [];
@@ -54,6 +59,7 @@ test("shows the Mr. White card only to Mr. White while dealing", async ({ page }
     await page.getByRole("button", { name: "Tambah", exact: true }).click();
     await expect(page.getByRole("list", { name: "Pemain" }).getByText(name)).toBeVisible();
   }
+  await page.getByRole("button", { name: "Selanjutnya" }).click();
   await page.getByRole("button", { name: "Bagikan Kata" }).click();
 
   let cards = 0;
