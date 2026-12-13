@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Berani Gak?
 
-## Getting Started
+An offline Truth or Dare party game for a group of friends sharing one phone, tablet or laptop.
+No accounts, no server, no tracking: everything is stored in the browser (IndexedDB).
+The interface and built-in cards are in Indonesian.
 
-First, run the development server:
+## Features
+
+- Random player picker that never picks the same person twice in a row when others are available.
+- Truth or Dare cards filtered by difficulty and category, with 192 built-in cards in 8 categories.
+- Players can join, leave (soft removal) and come back while a game is running.
+- The running turn survives a refresh or a closed tab.
+- Game history and per-player statistics.
+- Card and category management, with built-in cards protected from deletion.
+- JSON backup and restore (merge or replace).
+- Installable PWA that works with no internet after the first load.
+
+## Requirements
+
+Node.js 22 or newer.
+
+## Install and develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The service worker is **not** active under `npm run dev`. Use a production build to try offline mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and preview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build      # static site in out/, plus the service worker
+npm start          # serves out/ on http://localhost:3000
+```
 
-## Learn More
+`npm run build` runs `next build` and then [scripts/build-sw.mjs](scripts/build-sw.mjs), which precaches every
+exported file. Running `next build` on its own produces a site without offline support.
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run typecheck
+npm run lint
+npm test                               # unit and integration tests (Vitest)
+npx playwright install chromium        # once
+npm run build && npm run test:e2e      # browser tests, including offline and update flows
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+On Windows, if Vitest fails with `Cannot read properties of undefined (reading 'config')`, the terminal's
+current folder has a lowercase drive letter (`c:\…`). `cd` into the project using `C:\…` and run it again.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Any static HTTPS host works. **HTTPS is required** for offline mode and installation (`localhost` is the
+only exception, so a phone visiting your laptop's IP over plain HTTP will not work offline).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Vercel:** import the repository. [vercel.json](vercel.json) sets the build command and the `out` folder.
+- **Cloudflare Pages:** build command `npm run build`, output directory `out`.
+  [public/_headers](public/_headers) stops `sw.js` from being cached.
+
+The app must be served from the root of a domain, not from a sub-path.
+
+## Using it offline at the gathering
+
+Do this **before** you lose signal:
+
+1. Open the deployed address on the device you will play on.
+2. Install it: browser menu → **Install app** or **Add to Home Screen**.
+3. Open the installed app and wait for **Siap Offline** on the home screen.
+4. Turn on airplane mode, close the app and reopen it to make sure it starts.
+
+On iOS the installed app keeps its own storage, separate from Safari, so add custom cards after installing.
+Browsers can clear site data when storage is low or when you clear browsing data: export a backup from
+**Pengaturan** if your cards matter to you.
+
+### Updates
+
+A new release downloads in the background and waits. The app shows **Versi baru sudah siap** and only
+reloads when you tap **Perbarui**. Updating replaces cached files and leaves your data alone.
+
+## Architecture
+
+```text
+src/
+  app/             Screens (Next.js App Router, all statically exported)
+  components/      UI: shadcn/ui primitives, game, players, shared
+  modules/         Business logic per domain
+    game/engine/   Pure functions: player pick, card pick, turn state machine
+    game/services/ Game flow, coordinating the engine with the database
+  infrastructure/  Dexie database, migrations, repositories, service worker
+  data/            Built-in categories and cards
+```
+
+- IndexedDB is the source of truth. Zustand holds only animation, busy and service worker status.
+- A turn moves through `selecting_player → choosing_type → revealing_content → active_challenge →
+  recording_result`, stored on the session so it can be restored.
+- Each revealed card is copied onto the session, then into history, so later edits never rewrite the past.
+
+### Changing data
+
+- **Database shape:** add a new version in
+  [migrations](src/infrastructure/database/migrations/index.ts). Never edit a released one.
+- **Built-in cards:** only append to the lists in [src/data](src/data), then raise `SEED_VERSION` in
+  [seed.ts](src/infrastructure/database/seed.ts). Card IDs are derived from their position.
+
+## Build notes
+
+- Next.js 16.5 on Windows writes some route data files under folder names the browser does not request.
+  `build-sw.mjs` renames them; on Linux and macOS that step does nothing.
+- Fonts (Fredoka, Nunito) are downloaded during the build and served locally.
+- The home logo and app icons are generated from [assets/logo.jpeg](assets/logo.jpeg). After changing it, run
+  `node scripts/generate-icons.mjs`; the script assumes the same layout (cards above, lettering below).
