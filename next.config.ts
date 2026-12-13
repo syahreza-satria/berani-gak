@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   turbopack: {
+    // Keep Turbopack inside this project: a stray lockfile in a parent folder
+    // otherwise makes Next.js guess the root and warn about it.
+    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
