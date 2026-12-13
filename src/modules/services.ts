@@ -4,6 +4,7 @@ import { createCategoryService } from "./categories/service";
 import { createContentService } from "./content/service";
 import { createGameService } from "./game/services/game-service";
 import { createHistoryService } from "./history/service";
+import { createPenyusupService } from "./penyusup/service";
 import { createPlayerService } from "./players/service";
 import { createSessionService } from "./sessions/service";
 import { createBackupService } from "./settings/backup/service";
@@ -18,6 +19,7 @@ export function createServices(database: TruthOrDareDatabase, random: RandomSour
     sessions: createSessionService(database),
     history: createHistoryService(database),
     settings: createSettingsService(database),
+    penyusup: createPenyusupService(database, random),
     backup: createBackupService(database),
   };
 }

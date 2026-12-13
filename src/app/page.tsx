@@ -1,6 +1,6 @@
 "use client";
 
-import { History, Layers, Play, Settings, Sparkles, Tags } from "lucide-react";
+import { History, Layers, Play, Settings, Sparkles, Tags, VenetianMask } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,7 +30,7 @@ function Logo() {
         className="w-full max-w-72"
       >
         {/* Intrinsic size reserves the space, so the menu does not jump as it loads. */}
-        <Image src="/logo.webp" alt="Berani Gak? Truth or Dare" width={800} height={692} loading="eager" fetchPriority="high" className="h-auto w-full" />
+        <Image src="/logo.webp" alt="Berani Gak? Truth or Dare" width={800} height={613} loading="eager" fetchPriority="high" className="h-auto w-full" />
       </motion.h1>
       <p className="max-w-xs text-muted-foreground">Satu perangkat, satu lingkaran teman, tanpa internet.</p>
     </div>
@@ -80,6 +80,12 @@ export default function HomePage() {
             </Link>
           </Button>
         )}
+
+        <Button asChild size="lg" variant="secondary">
+          <Link href="/penyusup/">
+            <VenetianMask /> Main Penyusup
+          </Link>
+        </Button>
 
         <div className="grid grid-cols-2 gap-3">
           {MENU.map(({ href, label, icon: Icon }) => (

@@ -5,6 +5,8 @@ const SOURCE = "assets/logo.jpeg";
 /** Source row separating the two cards (above) from the lettering (below). */
 const TEXT_TOP = 1300;
 const CREAM = "#fffaf2";
+/** Alpha (of 255) below which a pixel is treated as empty paper. */
+const HAZE = 6;
 
 const { data, info } = await sharp(SOURCE).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width, height } = info;
@@ -58,7 +60,27 @@ for (let i = TEXT_TOP * width * 4; i < data.length; i += 4) {
 }
 
 const cutout = () => sharp(data, { raw: { width, height, channels: 4 } });
-const trimmed = async (image) => sharp(await image.png().toBuffer()).trim({ threshold: 1 }).png().toBuffer();
+/**
+ * Crops to what is visible. Unevenness in the paper leaves a barely visible haze,
+ * which would otherwise count as artwork and shrink the icons.
+ */
+async function trimmed(image) {
+  const { data, info } = await sharp(await image.png().toBuffer()).raw().toBuffer({ resolveWithObject: true });
+  let left = info.width, top = info.height, right = 0, bottom = 0;
+  for (let y = 0; y < info.height; y++) {
+    for (let x = 0; x < info.width; x++) {
+      if (data[(y * info.width + x) * 4 + 3] <= HAZE) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    }
+  }
+  return sharp(data, { raw: info })
+    .extract({ left, top, width: right - left + 1, height: bottom - top + 1 })
+    .png()
+    .toBuffer();
+}
 
 const logo = await trimmed(cutout());
 await sharp(logo).resize({ width: 800 }).webp({ quality: 88 }).toFile("public/logo.webp");
