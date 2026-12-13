@@ -11,7 +11,7 @@ The interface and built-in cards are in Indonesian.
 - Players can join, leave (soft removal) and come back while a game is running.
 - The running turn survives a refresh or a closed tab.
 - Game history and per-player statistics.
-- Penyusup, a second party game on the same device (3–20 players): everyone gets a secret word, except infiltrators who get a similar one or none, then the group votes them out.
+- Undercover, a second party game on the same device (3–20 players): everyone gets a secret word, except the Undercover, who gets a similar one, and Mr. White, who gets none, then the group votes them out.
 - Background music and sound effects (taps, typing, category choices, page changes, dialogs and every game moment), synthesized in the browser (no audio files), with a mute button.
 - Card and category management, with built-in cards protected from deletion.
 - JSON backup and restore (merge or replace).

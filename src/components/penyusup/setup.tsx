@@ -13,12 +13,15 @@ import {
   maxInfiltrators,
   MIN_PLAYERS,
   suggestRoles,
+  type Role,
   type RoleCounts,
 } from "@/modules/penyusup/engine";
 import { nameSchema } from "@/modules/penyusup/service";
 import { services } from "@/modules/services";
+import { RoleCard } from "./role-card";
 
 function Stepper({
+  role,
   label,
   hint,
   value,
@@ -26,6 +29,7 @@ function Stepper({
   max,
   onChange,
 }: {
+  role: Role;
   label: string;
   hint: string;
   value: number;
@@ -35,6 +39,7 @@ function Stepper({
 }) {
   return (
     <div className="flex items-center gap-3">
+      <RoleCard role={role} decorative className="w-14" />
       <span className="min-w-0 flex-1">
         <span className="block font-bold">{label}</span>
         <span className="block text-xs text-muted-foreground">{hint}</span>
@@ -92,12 +97,12 @@ export function PenyusupSetup({ initialNames }: { initialNames: string[] }) {
       <Card className="space-y-2 text-sm">
         <CardTitle>Cara main</CardTitle>
         <p>
-          Semua dapat kata rahasia yang sama, kecuali <b>Penyusup</b> yang katanya mirip tapi beda. <b>Si Buta</b> tidak
+          Semua <b>Civilian</b> dapat kata rahasia yang sama. Kata <b>Undercover</b> mirip tapi beda. <b>Mr. White</b> tidak
           dapat kata sama sekali. Bergiliran beri satu petunjuk, lalu voting siapa yang dikeluarkan.
         </p>
         <p>
-          Warga menang kalau semua penyusup keluar. Penyusup menang kalau tinggal satu warga. Si Buta juga menang
-          sendirian kalau bisa menebak kata warga saat dikeluarkan.
+          Civilian menang kalau semua Undercover dan Mr. White keluar. Undercover menang kalau tinggal satu Civilian. Mr. White juga menang
+          sendirian kalau bisa menebak kata Civilian saat dikeluarkan.
         </p>
       </Card>
 
@@ -144,7 +149,8 @@ export function PenyusupSetup({ initialNames }: { initialNames: string[] }) {
       <Card className="space-y-3">
         <CardTitle>Peran</CardTitle>
         <Stepper
-          label="Penyusup"
+          role="penyusup"
+          label="Undercover"
           hint="Kata mirip tapi beda"
           value={penyusup}
           min={1}
@@ -152,7 +158,8 @@ export function PenyusupSetup({ initialNames }: { initialNames: string[] }) {
           onChange={(value) => setChosen({ penyusup: value, buta })}
         />
         <Stepper
-          label="Si Buta"
+          role="buta"
+          label="Mr. White"
           hint="Tidak dapat kata"
           value={buta}
           min={0}

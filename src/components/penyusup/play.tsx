@@ -12,12 +12,12 @@ import { useAction } from "@/hooks/use-action";
 import { playSfx } from "@/infrastructure/audio/engine";
 import { speakingOrder, wordFor, type Role, type Round } from "@/modules/penyusup/engine";
 import { services } from "@/modules/services";
+import { ROLE_LABEL, RoleCard } from "./role-card";
 
-const ROLE_LABEL: Record<Role, string> = { warga: "Warga", penyusup: "Penyusup", buta: "Si Buta" };
 const WINNER_TEXT: Record<Role, string> = {
-  warga: "Warga menang! 🎉",
-  penyusup: "Penyusup menang! 🕵️",
-  buta: "Si Buta menang! 🙈",
+  warga: "Civilian menang! 🎉",
+  penyusup: "Undercover menang! 🕵️",
+  buta: "Mr. White menang! 🙈",
 };
 
 /** Keeps a word off the screen until its owner asks for it. */
@@ -47,10 +47,14 @@ function SecretWord({ name, word, onHide }: { name: string; word: string | null;
 
   return (
     <div className="space-y-4 text-center">
-      <p className="text-sm font-bold text-muted-foreground uppercase">{word ? "Kata rahasiamu" : "Kamu Si Buta"}</p>
-      <p data-testid="secret-word" className="font-display text-5xl font-bold break-words">
-        {word ?? "???"}
-      </p>
+      <p className="text-sm font-bold text-muted-foreground uppercase">{word ? "Kata rahasiamu" : "Kamu Mr. White"}</p>
+      {word ? (
+        <p data-testid="secret-word" className="font-display text-5xl font-bold break-words">
+          {word}
+        </p>
+      ) : (
+        <RoleCard role="buta" className="mx-auto w-60" />
+      )}
       <p>
         {word
           ? "Ingat baik-baik. Jangan sebut kata ini."
@@ -114,9 +118,12 @@ function LastOut({ game }: { game: Round }) {
   if (game.lastOut === null) return null;
   const seat = game.seats[game.lastOut];
   return (
-    <p role="status" className="rounded-2xl bg-muted p-3 text-center font-bold">
-      {seat.name} dikeluarkan. Ternyata dia <span className="text-primary">{ROLE_LABEL[seat.role]}</span>!
-    </p>
+    <div className="flex flex-col items-center gap-3">
+      <p role="status" className="w-full rounded-2xl bg-muted p-3 text-center font-bold">
+        {seat.name} dikeluarkan. Ternyata dia <span className="text-primary">{ROLE_LABEL[seat.role]}</span>!
+      </p>
+      <RoleCard key={game.lastOut} role={seat.role} className="w-52" />
+    </div>
   );
 }
 
@@ -179,7 +186,7 @@ function Guess({ game }: { game: Round }) {
       <LastOut game={game} />
       <Card className="space-y-3">
         <CardTitle>Kesempatan terakhir</CardTitle>
-        <p>Si Buta boleh menebak kata warga satu kali. Kalau benar, dia menang sendirian.</p>
+        <p>Mr. White boleh menebak kata Civilian satu kali. Kalau benar, dia menang sendirian.</p>
         <form
           className="space-y-2"
           onSubmit={(event) => {
@@ -214,14 +221,15 @@ function Result({ game }: { game: Round }) {
           {WINNER_TEXT[game.winner!]}
         </p>
         <p>
-          Kata warga: <b>{game.words.warga}</b>
+          Kata Civilian: <b>{game.words.warga}</b>
           <br />
-          Kata penyusup: <b>{game.words.penyusup}</b>
+          Kata Undercover: <b>{game.words.penyusup}</b>
         </p>
         <ul className="space-y-1 text-left">
           {game.seats.map((seat) => (
-            <li key={seat.name} className="flex justify-between gap-3 rounded-xl bg-muted px-4 py-2">
-              <span className="min-w-0 truncate font-bold">{seat.name}</span>
+            <li key={seat.name} className="flex items-center gap-3 rounded-xl bg-muted px-3 py-2">
+              <RoleCard role={seat.role} decorative className="w-12" />
+              <span className="min-w-0 flex-1 truncate font-bold">{seat.name}</span>
               <span>{ROLE_LABEL[seat.role]}</span>
             </li>
           ))}

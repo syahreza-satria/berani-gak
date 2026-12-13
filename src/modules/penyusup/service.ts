@@ -75,7 +75,7 @@ export function createPenyusupService(db: TruthOrDareDatabase, random: RandomSou
       const players = validate(namesSchema, names);
       const infiltrators = counts.penyusup + counts.buta;
       if (counts.penyusup < 1 || counts.buta < 0 || infiltrators > maxInfiltrators(players.length)) {
-        throw new AppError("VALIDATION", "Jumlah penyusup terlalu banyak untuk pemain sebanyak ini.");
+        throw new AppError("VALIDATION", "Jumlah Undercover dan Mr. White terlalu banyak untuk pemain sebanyak ini.");
       }
 
       await inTransaction(async () => {

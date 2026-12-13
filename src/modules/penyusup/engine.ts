@@ -3,7 +3,7 @@ import { pickRandom, type RandomSource } from "@/lib/random";
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 20;
 
-/** "warga" = civilian, "penyusup" = has the other word, "buta" = has no word. */
+/** Shown to players as Civilian ("warga"), Undercover ("penyusup") and Mr. White ("buta", no word). */
 export type Role = "warga" | "penyusup" | "buta";
 
 export interface Seat {

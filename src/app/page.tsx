@@ -65,7 +65,7 @@ export default function HomePage() {
           <ConfirmDialog
             trigger={
               <Button size="lg" disabled={busy}>
-                <Sparkles /> Mulai Permainan Baru
+                <Sparkles /> Truth or Dare
               </Button>
             }
             title="Akhiri permainan sekarang?"
@@ -76,14 +76,14 @@ export default function HomePage() {
         ) : (
           <Button asChild size="lg">
             <Link href="/setup/">
-              <Sparkles /> Mulai Permainan Baru
+              <Sparkles /> Truth or Dare
             </Link>
           </Button>
         )}
 
         <Button asChild size="lg" variant="secondary">
           <Link href="/penyusup/">
-            <VenetianMask /> Main Penyusup
+            <VenetianMask /> Undercover
           </Link>
         </Button>
 

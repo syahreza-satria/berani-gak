@@ -15,7 +15,7 @@ export default function PenyusupPage() {
   }));
 
   return (
-    <PageShell title="Penyusup" actions={<SoundToggle />}>
+    <PageShell title="Undercover" actions={<SoundToggle />}>
       {data === undefined ? (
         <Loading />
       ) : data.game ? (

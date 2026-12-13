@@ -1,4 +1,5 @@
-// Builds the web logo and app icons from the artwork: `node scripts/generate-icons.mjs`.
+// Builds the web logo, app icons and role cards from the artwork: `node scripts/generate-icons.mjs`.
+import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const SOURCE = "assets/logo.jpeg";
@@ -106,3 +107,19 @@ await icon("icon-512.png", 512, { rounded: true, fill: 0.86 });
 // Maskable and Apple icons bleed to the edge and keep the art inside the safe zone.
 await icon("icon-maskable-512.png", 512, { rounded: false, fill: 0.66 });
 await icon("apple-touch-icon.png", 180, { rounded: false, fill: 0.8 });
+
+// Role cards for Undercover, with rounded corners.
+await mkdir("public/roles", { recursive: true });
+const CARD = { width: 600, height: 600, radius: 33 };
+const mask = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.width}" height="${CARD.height}">
+    <rect width="${CARD.width}" height="${CARD.height}" rx="${CARD.radius}"/></svg>`,
+);
+for (const name of ["civilian", "undercover", "mr-white"]) {
+  await sharp(`assets/cards/${name}.jpeg`)
+    .resize(CARD.width, CARD.height)
+    .ensureAlpha()
+    .composite([{ input: mask, blend: "dest-in" }])
+    .webp({ quality: 82 })
+    .toFile(`public/roles/${name}.webp`);
+}

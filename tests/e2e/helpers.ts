@@ -21,7 +21,7 @@ export async function addPlayers(page: Page, names: string[]) {
 
 export async function startNewGame(page: Page, names = ["Ani", "Budi", "Citra"]) {
   await page.goto("/");
-  await page.getByRole("link", { name: "Mulai Permainan Baru" }).click();
+  await page.getByRole("link", { name: "Truth or Dare" }).click();
   await addPlayers(page, names);
   await page.getByRole("button", { name: "Mulai Main" }).click();
   await expect(page.getByRole("button", { name: "Acak pemain" })).toBeVisible();
