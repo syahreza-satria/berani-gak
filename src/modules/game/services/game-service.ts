@@ -14,6 +14,7 @@ import type { GameSession } from "@/modules/sessions/types";
 import { selectContent } from "../engine/select-content";
 import { selectPlayer } from "../engine/select-player";
 import { transition } from "../engine/state-machine";
+import { isTruthLocked } from "../engine/truth-limit";
 
 const NO_CARD = {
   current_content_id: null,
@@ -129,6 +130,9 @@ export function createGameService(db: TruthOrDareDatabase, random: RandomSource 
       await inGameTransaction(async () => {
         const session = await sessions.requirePlaying();
         const phase = transition(session.phase, "choose_type");
+        if (type === "truth" && isTruthLocked(await history.listBySession(session.id), session.current_player_id!)) {
+          throw new AppError("INVALID_STATE", "Kebanyakan Truth. Giliran ini harus Dare!");
+        }
         await sessions.update(session, { phase, current_game_type: type });
       });
     },

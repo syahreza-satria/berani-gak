@@ -3,6 +3,10 @@ export interface SeedCategory {
   name: string;
   description: string;
   color: string;
+  /** Seed version that introduced it, for categories added after the first release. */
+  since?: number;
+  /** Never preselected: the host has to choose it. */
+  optIn?: boolean;
 }
 
 /** Order matters: it defines the built-in IDs. Only ever append. */
@@ -15,4 +19,12 @@ export const DEFAULT_CATEGORIES: SeedCategory[] = [
   { slug: "random", name: "Acak", description: "Apa saja bisa terjadi.", color: "#0d9488" },
   { slug: "challenge", name: "Tantangan", description: "Uji kemampuanmu.", color: "#dc2626" },
   { slug: "creativity", name: "Kreativitas", description: "Karang, peragakan, tampilkan.", color: "#16a34a" },
+  {
+    slug: "adult",
+    name: "Dewasa (18+)",
+    description: "Rayuan dan urusan hati. Pilih hanya kalau semua pemain sudah dewasa.",
+    color: "#9f1239",
+    since: 3,
+    optIn: true,
+  },
 ];

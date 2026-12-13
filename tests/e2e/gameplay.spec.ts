@@ -131,3 +131,19 @@ test("no screen scrolls sideways on a small phone", async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("locks Truth after two in a row", async ({ page }) => {
+  await startNewGame(page, ["Ani", "Budi"]);
+  await page.getByRole("button", { name: "Acak pemain" }).click();
+  for (let turn = 1; turn <= 4; turn++) {
+    await revealCard(page, "Truth");
+    await page.getByRole("button", { name: "Skip" }).click();
+    await expect(page.getByText("Dilewati. Santai saja!")).toBeVisible();
+    if (turn < 4) await page.getByRole("button", { name: "Giliran Berikutnya" }).click();
+  }
+  await page.getByRole("button", { name: "Giliran Berikutnya" }).click();
+  await expect(page.getByText("Sekarang harus Dare!")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Truth", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "Dare", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Ganti ke Truth" })).toBeDisabled();
+});

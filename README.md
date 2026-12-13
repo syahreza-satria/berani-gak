@@ -7,7 +7,7 @@ The interface and built-in cards are in Indonesian.
 ## Features
 
 - Random player picker that never picks the same person twice in a row when others are available.
-- Truth or Dare cards filtered by difficulty and category, with 192 built-in cards in 8 categories.
+- Truth or Dare cards filtered by difficulty and category, with 216 built-in cards in 9 categories. A player may pick Truth at most twice in a row (skips count), then has to take a Dare. The "Dewasa (18+)" category is never preselected.
 - Players can join, leave (soft removal) and come back while a game is running.
 - The running turn survives a refresh or a closed tab.
 - Game history and per-player statistics.

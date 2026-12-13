@@ -1,5 +1,5 @@
 import { DARE_PROMPTS } from "@/data/dare";
-import { DEFAULT_CATEGORIES } from "@/data/categories";
+import { DEFAULT_CATEGORIES, type SeedCategory } from "@/data/categories";
 import { TRUTH_PROMPTS } from "@/data/truth";
 import { nowIso } from "@/lib/ids";
 import type { Category } from "@/modules/categories/types";
@@ -9,7 +9,7 @@ import type { TruthOrDareDatabase } from "./database";
 import { translateBuiltIns } from "./migrations/translate-built-ins";
 
 /** Bump when built-in prompts are appended or reworded, so existing installs receive them. */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 export const SEED_VERSION_KEY = "seed_version";
 
 /** Fixed timestamp: `updated_at !== created_at` then means "the host edited it". */
@@ -24,8 +24,11 @@ function seedId(kind: 1 | 2, n: number): string {
 }
 
 export function buildSeedCategories(): Category[] {
-  return DEFAULT_CATEGORIES.map((category, index) => ({
-    ...category,
+  return DEFAULT_CATEGORIES.map(({ slug, name, description, color }, index) => ({
+    slug,
+    name,
+    description,
+    color,
     id: seedId(1, index + 1),
     is_default: true,
     is_active: true,
@@ -33,6 +36,18 @@ export function buildSeedCategories(): Category[] {
     created_at: SEED_DATE,
     updated_at: SEED_DATE,
   }));
+}
+
+const seedCategoryIds = (matches: (category: SeedCategory) => boolean) =>
+  new Set(DEFAULT_CATEGORIES.flatMap((category, index) => (matches(category) ? [seedId(1, index + 1)] : [])));
+
+/** Built-in categories that a new game must not select on its own. */
+export const OPT_IN_CATEGORY_IDS = seedCategoryIds((category) => category.optIn === true);
+
+/** Built-in categories that data from an older seed version cannot know about. */
+export function categoriesAddedSince(version: number): Category[] {
+  const ids = seedCategoryIds((category) => (category.since ?? 1) > version);
+  return buildSeedCategories().filter((category) => ids.has(category.id));
 }
 
 export function buildSeedContents(): Content[] {
@@ -80,9 +95,9 @@ export async function ensureSeeded(db: TruthOrDareDatabase): Promise<void> {
     const categories = buildSeedCategories();
     const existingCategories = new Set(await db.game_categories.toCollection().primaryKeys());
 
-    if (isFirstRun) {
-      await db.game_categories.bulkPut(categories.filter((c) => !existingCategories.has(c.id)));
-    }
+    // Only categories this install has never had, so deleted ones are not revived.
+    const introduced = isFirstRun ? categories : categoriesAddedSince(installed);
+    await db.game_categories.bulkPut(introduced.filter((c) => !existingCategories.has(c.id)));
 
     if (installed === 1) await translateBuiltIns(db, categories, buildSeedContents());
 

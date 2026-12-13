@@ -5,11 +5,14 @@ import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
+import { APP_CONFIG } from "@/config/app";
 import { useAction } from "@/hooks/use-action";
+import { useSessionDetail } from "@/hooks/use-data";
 import { playSfx } from "@/infrastructure/audio/engine";
 import { isAppError } from "@/lib/errors";
 import { DIFFICULTY_LABEL, TYPE_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
+import { isTruthLocked } from "@/modules/game/engine/truth-limit";
 import { useUiStore } from "@/modules/game/stores/ui-store";
 import type { GameType } from "@/modules/game/types";
 import type { Player } from "@/modules/players/types";
@@ -63,7 +66,9 @@ export function TurnStage({ session, players }: { session: GameSession; players:
   // Which type/difficulty/categories came up empty. Changing any of them clears it.
   const [emptyFor, setEmptyFor] = useState<string | null>(null);
 
+  const entries = useSessionDetail(session.id)?.entries;
   const player = players.find((p) => p.id === session.current_player_id);
+  const truthLocked = entries !== undefined && player !== undefined && isTruthLocked(entries, player.id);
   const activeNames = players.filter((p) => p.is_active).map((p) => p.name);
   const { phase, current_game_type: type, current_snapshot: snapshot } = session;
   const selectionKey = `${type}|${session.settings.difficulty}|${session.settings.category_ids.join()}`;
@@ -132,9 +137,14 @@ export function TurnStage({ session, players }: { session: GameSession; players:
         <div className="my-auto space-y-3">
           <p className="text-center font-display text-2xl">Truth atau Dare?</p>
           <div className="grid grid-cols-2 gap-3">
-            <TypeButton type="truth" onClick={() => choose("truth")} disabled={busy} />
+            <TypeButton type="truth" onClick={() => choose("truth")} disabled={busy || truthLocked} />
             <TypeButton type="dare" onClick={() => choose("dare")} disabled={busy} />
           </div>
+          {truthLocked && (
+            <p role="status" className="text-center font-bold text-destructive">
+              Sudah {APP_CONFIG.maxTruthsInARow} kali Truth berturut-turut. Sekarang harus Dare!
+            </p>
+          )}
         </div>
       )}
 
@@ -161,7 +171,12 @@ export function TurnStage({ session, players }: { session: GameSession; players:
               <span className="font-display text-3xl font-semibold">Ketuk untuk buka {TYPE_LABEL[type]}</span>
             </motion.button>
           )}
-          <Button variant="outline" className="w-full" onClick={() => choose(type === "truth" ? "dare" : "truth")} disabled={busy}>
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => choose(type === "truth" ? "dare" : "truth")}
+            disabled={busy || (type === "dare" && truthLocked)}
+          >
             Ganti ke {TYPE_LABEL[type === "truth" ? "dare" : "truth"]}
           </Button>
         </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ensureSeeded } from "@/infrastructure/database/seed";
+import { buildSeedCategories, ensureSeeded } from "@/infrastructure/database/seed";
 import { createTestApp, revealCard, startGame, type TestApp } from "./helpers";
 
 async function addCard(app: TestApp, content = "A custom card") {
@@ -144,6 +144,47 @@ describe("backup", () => {
     await app.backup.clearAllData();
     expect(await app.db.game_sessions.count()).toBe(0);
     expect((await app.content.getContents()).length).toBe(total - 1);
+  });
+});
+
+describe("adult category", () => {
+  const adult = buildSeedCategories().find((c) => c.slug === "adult")!;
+
+  const removeAdult = async (app: Awaited<ReturnType<typeof createTestApp>>) => {
+    await app.db.game_contents.where("category_id").equals(adult.id).delete();
+    await app.db.game_categories.delete(adult.id);
+  };
+
+  it("is never selected for a new game on its own", async () => {
+    const app = await createTestApp();
+    const draft = await app.sessions.openDraft();
+    expect(draft.settings.category_ids).not.toContain(adult.id);
+    expect(draft.settings.category_ids).toHaveLength(8);
+  });
+
+  it("reaches an existing install, but stays deleted afterwards", async () => {
+    const app = await createTestApp();
+    await removeAdult(app);
+    await app.db.app_settings.put({ key: "seed_version", value: 2, updated_at: new Date().toISOString() });
+
+    await ensureSeeded(app.db);
+    expect(await app.db.game_categories.get(adult.id)).toBeDefined();
+    expect(await app.db.game_contents.where("category_id").equals(adult.id).count()).toBe(24);
+
+    await removeAdult(app);
+    await ensureSeeded(app.db);
+    expect(await app.db.game_categories.get(adult.id)).toBeUndefined();
+  });
+
+  it("survives restoring a backup made before it existed", async () => {
+    const app = await createTestApp();
+    const backup = await app.backup.exportData();
+    delete backup.seed_version;
+    backup.data.game_categories = backup.data.game_categories.filter((c) => c.id !== adult.id);
+
+    await app.backup.importData(backup, "replace");
+    expect(await app.db.game_contents.where("category_id").equals(adult.id).count()).toBe(24);
+    expect(await app.db.game_categories.get(adult.id)).toBeDefined();
   });
 });
 

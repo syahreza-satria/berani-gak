@@ -6,4 +6,6 @@ export const APP_CONFIG = {
   themeColor: "#6425d0",
   backgroundColor: "#fffaf2",
   minPlayersToStart: 2,
+  /** After this many truths in a row, a player has to take a dare. */
+  maxTruthsInARow: 2,
 } as const;

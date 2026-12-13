@@ -1,6 +1,7 @@
 import type { TruthOrDareDatabase } from "@/infrastructure/database/database";
 import { CategoryRepository } from "@/infrastructure/database/repositories/category-repository";
 import { SessionRepository } from "@/infrastructure/database/repositories/session-repository";
+import { OPT_IN_CATEGORY_IDS } from "@/infrastructure/database/seed";
 import { AppError, validate } from "@/lib/errors";
 import { createId, nowIso } from "@/lib/ids";
 import type { SessionSettings } from "@/modules/game/types";
@@ -20,7 +21,7 @@ export function createSessionService(db: TruthOrDareDatabase) {
     const remembered = saved.success ? saved.data.category_ids.filter((id) => activeIds.includes(id)) : [];
     return {
       difficulty: saved.success ? saved.data.difficulty : "easy",
-      category_ids: remembered.length > 0 ? remembered : activeIds,
+      category_ids: remembered.length > 0 ? remembered : activeIds.filter((id) => !OPT_IN_CATEGORY_IDS.has(id)),
     };
   }
 

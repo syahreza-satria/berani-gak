@@ -101,6 +101,8 @@ export const backupSchema = z
     app: z.literal(BACKUP_APP_ID, "Ini bukan file cadangan Berani Gak?"),
     version: z.literal(BACKUP_VERSION, "Cadangan ini dibuat oleh versi aplikasi yang tidak didukung."),
     exported_at: timestamp,
+    /** Built-in card set the file was made with. Absent in files older than version 3. */
+    seed_version: z.number().int().optional(),
     data: z.object({
       game_sessions: z.array(session),
       session_players: z.array(player),

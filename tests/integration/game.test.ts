@@ -18,7 +18,7 @@ describe("game service", () => {
     const id = await startGame(app, ["Ani", "Budi"]);
     let previous: string | null = null;
     for (let turn = 0; turn < 10; turn++) {
-      const session = await revealCard(app, id);
+      const session = await revealCard(app, id, "dare");
       expect(session.current_player_id).not.toBe(previous);
       previous = session.current_player_id;
       await app.game.skipChallenge();
@@ -38,6 +38,30 @@ describe("game service", () => {
     const { entries, players } = (await app.history.getSessionDetail(id))!;
     expect(entries).toMatchObject([{ content_text: shown, result: "completed", game_type: "dare" }]);
     expect(players.find((p) => p.id === session.current_player_id)!.turn_count).toBe(1);
+  });
+
+  it("forces a dare after two truths in a row, skipped ones included", async () => {
+    const app = await createTestApp();
+    const id = await startGame(app, ["Ani", "Budi"]);
+    // Two players alternate, so turns 1, 3 and 5 belong to the same person.
+    for (let turn = 1; turn <= 4; turn++) {
+      await revealCard(app, id);
+      if (turn === 1) await app.game.changeContent();
+      await app.game.skipChallenge();
+    }
+
+    await app.game.nextTurn(id);
+    await expect(app.game.chooseType("truth")).rejects.toMatchObject({ code: "INVALID_STATE" });
+    await app.game.chooseType("dare");
+    await expect(app.game.chooseType("truth")).rejects.toMatchObject({ code: "INVALID_STATE" });
+    await app.game.revealContent();
+    await app.game.completeChallenge();
+
+    // The other player is still locked; after their dare the first may pick truth again.
+    await revealCard(app, id, "dare");
+    await app.game.completeChallenge();
+    await app.game.nextTurn(id);
+    await app.game.chooseType("truth");
   });
 
   it("does not count a skipped challenge", async () => {

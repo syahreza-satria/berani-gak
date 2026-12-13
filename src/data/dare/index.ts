@@ -161,4 +161,24 @@ export const DARE_PROMPTS: SeedPrompts = {
       "Bercerita sambil ganti genre setiap kali ada yang tepuk tangan.",
     ],
   },
+  adult: {
+    easy: [
+      "Ucapkan gombalan terbaikmu ke orang di sebelah kananmu.",
+      "Peragakan gayamu saat pura-pura gak lihat gebetan yang lewat.",
+      "Kedipkan mata semeyakinkan mungkin ke pemain pilihan kelompok.",
+      "Ucapkan 'selamat malam, sayang' dengan tiga gaya berbeda.",
+    ],
+    medium: [
+      "Tatap mata pemain yang bersedia selama 20 detik tanpa tertawa.",
+      "Peragakan adegan PDKT paling canggung bersama pemain yang bersedia, tanpa sentuhan.",
+      "Kirim suara rayuan maut versimu, cukup diperdengarkan ke kelompok.",
+      "Jalan ala model dari ujung ke ujung ruangan sambil menebar pesona.",
+    ],
+    hard: [
+      "Peragakan cara kamu menyatakan cinta ke pemain yang bersedia, lengkap dengan dialognya.",
+      "Bacakan puisi romantis dadakan untuk pemain pilihanmu dengan suara paling mesra.",
+      "Lakukan adegan diputusin paling dramatis selama 30 detik.",
+      "Nyanyikan satu bait lagu cinta sambil menatap pemain yang bersedia.",
+    ],
+  },
 };

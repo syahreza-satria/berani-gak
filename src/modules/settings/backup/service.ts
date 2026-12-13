@@ -1,5 +1,5 @@
 import type { TruthOrDareDatabase } from "@/infrastructure/database/database";
-import { buildSeedContents, ensureSeeded, SEED_VERSION, SEED_VERSION_KEY } from "@/infrastructure/database/seed";
+import { buildSeedContents, categoriesAddedSince, ensureSeeded, SEED_VERSION, SEED_VERSION_KEY } from "@/infrastructure/database/seed";
 import { AppError, validate } from "@/lib/errors";
 import { nowIso } from "@/lib/ids";
 import type { Content } from "@/modules/content/types";
@@ -46,6 +46,7 @@ export function createBackupService(db: TruthOrDareDatabase) {
       app: BACKUP_APP_ID,
       version: BACKUP_VERSION,
       exported_at: nowIso(),
+      seed_version: SEED_VERSION,
       data: {
         game_sessions: await db.game_sessions.toArray(),
         session_players: await db.session_players.toArray(),
@@ -169,6 +170,9 @@ export function createBackupService(db: TruthOrDareDatabase) {
     await db.session_players.bulkAdd(data.session_players);
     await db.game_categories.bulkAdd(data.game_categories);
     const categories = new Set(data.game_categories.map((c) => c.id));
+    const newer = categoriesAddedSince(backup.seed_version ?? 2).filter((c) => !categories.has(c.id));
+    await db.game_categories.bulkAdd(newer);
+    newer.forEach((c) => categories.add(c.id));
     await db.game_contents.bulkPut(buildSeedContents().filter((c) => categories.has(c.category_id)));
     await db.game_contents.bulkPut(data.game_contents);
     await db.game_history.bulkAdd(data.game_history);

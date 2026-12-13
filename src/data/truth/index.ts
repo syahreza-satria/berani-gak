@@ -161,4 +161,24 @@ export const TRUTH_PROMPTS: SeedPrompts = {
       "Pesan apa yang mau kamu taruh di kapsul waktu untuk kelompok ini?",
     ],
   },
+  adult: {
+    easy: [
+      "Apa tipe idealmu? Sebutkan tiga ciri.",
+      "Lebih pilih dikejar atau mengejar? Kenapa?",
+      "Apa gombalan yang paling mempan buat kamu?",
+      "Bagian mana dari penampilanmu yang paling kamu percaya diri?",
+    ],
+    medium: [
+      "Pernah balik menghubungi mantan tengah malam? Ceritakan, tanpa sebut nama.",
+      "Apa red flag yang tetap bikin kamu tertarik?",
+      "Ceritakan ciuman pertamamu atau momen paling deg-degan, sebatas yang kamu nyaman.",
+      "Pernah punya hubungan tanpa status? Apa yang kamu pelajari?",
+    ],
+    hard: [
+      "Siapa di ruangan ini yang menurutmu paling menarik, dan kenapa? Boleh lewati kalau gak nyaman.",
+      "Apa hal yang paling bikin kamu cemburu dalam hubungan?",
+      "Apa alasan sebenarnya hubungan terakhirmu berakhir? Ceritakan sebatas yang kamu nyaman.",
+      "Apa fantasi kencanmu yang belum pernah kamu ceritakan ke siapa pun?",
+    ],
+  },
 };
