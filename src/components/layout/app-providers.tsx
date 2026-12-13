@@ -10,6 +10,7 @@ import { applyUpdate, registerServiceWorker } from "@/infrastructure/pwa/registe
 import { requestPersistentStorage } from "@/infrastructure/storage/download";
 import { errorMessage } from "@/lib/errors";
 import { Button } from "@/components/ui/button";
+import { AudioBridge } from "./audio-bridge";
 
 type DatabaseState = { status: "loading" } | { status: "ready" } | { status: "error"; message: string };
 
@@ -70,7 +71,10 @@ function ServiceWorkerBridge() {
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <DatabaseGate>{children}</DatabaseGate>
+      <DatabaseGate>
+        <AudioBridge />
+        {children}
+      </DatabaseGate>
       <ServiceWorkerBridge />
       <Toaster
         position="top-center"

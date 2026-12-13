@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { playSfx } from "@/infrastructure/audio/engine";
 
 const STEP_MS = 90;
 const STEPS = 16;
@@ -18,6 +19,7 @@ export function PlayerSpinner({ names, onDone }: { names: string[]; onDone: () =
       onDone();
       return;
     }
+    playSfx("tick");
     // Each step is a little slower than the last, like a wheel coming to rest.
     const timer = setTimeout(() => setStep((s) => s + 1), STEP_MS + step * 6);
     return () => clearTimeout(timer);

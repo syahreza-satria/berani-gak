@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { OfflineBadge } from "@/components/shared/offline-badge";
+import { SoundToggle } from "@/components/shared/sound-toggle";
 import { Button } from "@/components/ui/button";
 import { useAction } from "@/hooks/use-action";
 import { useOpenSession } from "@/hooks/use-data";
@@ -48,6 +49,7 @@ export default function HomePage() {
 
   return (
     <main className="page-enter mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-8">
+      <SoundToggle className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3" />
       <Logo />
 
       <nav aria-label="Menu utama" className="flex flex-col gap-3">

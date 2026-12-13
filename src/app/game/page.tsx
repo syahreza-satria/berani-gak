@@ -10,6 +10,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { PlayerManager } from "@/components/players/player-manager";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
+import { SoundToggle } from "@/components/shared/sound-toggle";
 import { Loading } from "@/components/shared/loading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { useAction } from "@/hooks/use-action";
 import { useActiveSession, useCategories, useSessionDetail } from "@/hooks/use-data";
 import { APP_CONFIG } from "@/config/app";
+import { playSfx } from "@/infrastructure/audio/engine";
 import { DIFFICULTY_LABEL } from "@/lib/labels";
 import { useUiStore } from "@/modules/game/stores/ui-store";
 import { services } from "@/modules/services";
@@ -97,12 +99,14 @@ export default function GamePage() {
 
   const end = async (id: string) => {
     setEnding(true);
-    if (await run(() => services.game.endGame())) router.replace(`/summary/?id=${id}`);
-    else setEnding(false);
+    if (await run(() => services.game.endGame())) {
+      playSfx("end");
+      router.replace(`/summary/?id=${id}`);
+    } else setEnding(false);
   };
 
   return (
-    <PageShell title={session?.name ?? APP_CONFIG.name}>
+    <PageShell title={session?.name ?? APP_CONFIG.name} actions={<SoundToggle />}>
       {ending || session === undefined ? (
         <Loading />
       ) : session === null ? (

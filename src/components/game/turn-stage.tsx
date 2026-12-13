@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { useAction } from "@/hooks/use-action";
+import { playSfx } from "@/infrastructure/audio/engine";
 import { isAppError } from "@/lib/errors";
 import { DIFFICULTY_LABEL, TYPE_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
@@ -55,7 +56,10 @@ export function TurnStage({ session, players }: { session: GameSession; players:
   const reducedMotion = useReducedMotion();
   const spinning = useUiStore((state) => state.spinning);
   const setSpinning = useUiStore((state) => state.setSpinning);
-  const stopSpinning = useCallback(() => setSpinning(false), [setSpinning]);
+  const stopSpinning = useCallback(() => {
+    setSpinning(false);
+    playSfx("pick");
+  }, [setSpinning]);
   // Which type/difficulty/categories came up empty. Changing any of them clears it.
   const [emptyFor, setEmptyFor] = useState<string | null>(null);
 
@@ -65,16 +69,21 @@ export function TurnStage({ session, players }: { session: GameSession; players:
   const selectionKey = `${type}|${session.settings.difficulty}|${session.settings.category_ids.join()}`;
 
   const nextTurn = async () => {
-    setSpinning(!reducedMotion && activeNames.length > 1);
+    const spin = !reducedMotion && activeNames.length > 1;
+    setSpinning(spin);
     if (!(await run(() => services.game.nextTurn(session.id)))) setSpinning(false);
+    else if (!spin) playSfx("pick");
   };
 
-  const choose = (next: GameType) => run(() => services.game.chooseType(next));
+  const choose = async (next: GameType) => {
+    if (await run(() => services.game.chooseType(next))) playSfx("choose");
+  };
 
   const reveal = () =>
     run(async () => {
       try {
         await services.game.revealContent();
+        playSfx("reveal");
       } catch (error) {
         if (!isAppError(error, "NO_CONTENT")) throw error;
         setEmptyFor(selectionKey);
@@ -82,7 +91,17 @@ export function TurnStage({ session, players }: { session: GameSession; players:
     });
 
   const complete = async () => {
-    if (await run(() => services.game.completeChallenge())) celebrate();
+    if (!(await run(() => services.game.completeChallenge()))) return;
+    celebrate();
+    playSfx("complete");
+  };
+
+  const skip = async () => {
+    if (await run(() => services.game.skipChallenge())) playSfx("skip");
+  };
+
+  const change = async () => {
+    if (await run(() => services.game.changeContent())) playSfx("reveal");
   };
 
   if (spinning) return <PlayerSpinner names={activeNames} onDone={stopSpinning} />;
@@ -155,11 +174,11 @@ export function TurnStage({ session, players }: { session: GameSession; players:
             <Button variant="success" size="lg" onClick={complete} disabled={busy}>
               <Check /> Selesai
             </Button>
-            <Button variant="secondary" size="lg" onClick={() => run(() => services.game.skipChallenge())} disabled={busy}>
+            <Button variant="secondary" size="lg" onClick={skip} disabled={busy}>
               <SkipForward /> Skip
             </Button>
           </div>
-          <Button variant="ghost" className="w-full" onClick={() => run(() => services.game.changeContent())} disabled={busy}>
+          <Button variant="ghost" className="w-full" onClick={change} disabled={busy}>
             <RefreshCw /> Ganti kartu
           </Button>
         </div>

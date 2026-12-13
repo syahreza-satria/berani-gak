@@ -4,6 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Download, RotateCcw, Trash2, Upload } from "lucide-react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { PageShell } from "@/components/layout/page-shell";
+import { AudioSettings } from "@/components/shared/audio-settings";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { OfflineBadge } from "@/components/shared/offline-badge";
 import { Button } from "@/components/ui/button";
@@ -143,6 +144,8 @@ export default function SettingsPage() {
 
   return (
     <PageShell title="Pengaturan">
+      <AudioSettings />
+
       <Card className="space-y-3">
         <CardTitle>Status offline</CardTitle>
         <div className="w-fit">
