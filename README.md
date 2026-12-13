@@ -1,7 +1,7 @@
 # Berani Gak?
 
 An offline Truth or Dare party game for a group of friends sharing one phone, tablet or laptop.
-No accounts, no server, no tracking: everything is stored in the browser (IndexedDB).
+No accounts and no server: all game data stays in the browser (IndexedDB).
 The interface and built-in cards are in Indonesian.
 
 ## Features
@@ -62,6 +62,11 @@ only exception, so a phone visiting your laptop's IP over plain HTTP will not wo
   [public/_headers](public/_headers) stops `sw.js` from being cached.
 
 The app must be served from the root of a domain, not from a sub-path.
+
+### Speed Insights (Vercel only)
+
+Enable **Speed Insights** in the Vercel project's dashboard, then redeploy. Page speed measurements are sent
+only from Vercel builds while the device is online. Game data is never sent, and query strings are removed.
 
 ## Using it offline at the gathering
 

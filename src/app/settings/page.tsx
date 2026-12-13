@@ -221,7 +221,7 @@ export default function SettingsPage() {
           {APP_CONFIG.name} {APP_CONFIG.version}
         </p>
         <p className="text-sm text-muted-foreground">
-          {APP_CONFIG.description} Tanpa akun, tanpa server, tanpa pelacakan. Main dengan baik: siapa pun boleh skip, kapan saja.
+          {APP_CONFIG.description} Tanpa akun, dan data permainan tidak pernah keluar dari perangkat ini. Di versi online, data kecepatan halaman dikirim secara anonim ke Vercel. Main dengan baik: siapa pun boleh skip, kapan saja.
         </p>
       </Card>
 

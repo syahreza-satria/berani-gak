@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // Vercel sets VERCEL=1 while building; this exposes that to the browser bundle.
+  env: { NEXT_PUBLIC_ON_VERCEL: process.env.VERCEL ?? "" },
   experimental: {
     agentFeedback: true,
   },

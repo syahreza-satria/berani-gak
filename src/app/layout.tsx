@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppProviders } from "@/components/layout/app-providers";
+import { VercelSpeedInsights } from "@/components/layout/vercel-speed-insights";
 import { APP_CONFIG } from "@/config/app";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="id" className={`${heading.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <AppProviders>{children}</AppProviders>
+        <VercelSpeedInsights />
       </body>
     </html>
   );
