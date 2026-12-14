@@ -50,7 +50,8 @@ const { count, size, warnings } = await injectManifest({
   globDirectory: outDir,
   globPatterns: ["**/*"],
   // Host configuration files are not served as assets.
-  globIgnores: ["sw.js", "_headers"],
+  // og-image.png is only fetched by link previews, never by the app.
+  globIgnores: ["sw.js", "_headers", "og-image.png"],
   maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
   // Hashed by Next already.
   dontCacheBustURLsMatching: /^_next\/static\//,
