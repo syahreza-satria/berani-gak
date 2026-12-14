@@ -91,7 +91,7 @@ export function TebakJidatPlay({ match }: { match: Match }) {
   };
 
   return (
-    <PageShell title="Tebak Jidat" actions={<SoundToggle />}>
+    <PageShell title="Guess It" actions={<SoundToggle />}>
       {result ? (
         <>
           <div className="text-center">

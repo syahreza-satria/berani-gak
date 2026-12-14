@@ -1,4 +1,4 @@
-/** Pure rules of Tebak Jidat: whose turn it is, the word order and the tilt gesture. */
+/** Pure rules of Guess It: whose turn it is, the word order and the tilt gesture. */
 import type { DeckId } from "@/data/tebak-jidat/words";
 import type { RandomSource } from "@/lib/random";
 

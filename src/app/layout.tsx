@@ -15,7 +15,7 @@ const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Berani Gak? Truth or Dare, Undercover & Tebak Jidat, game seru buat kumpul bareng",
+  alt: "Berani Gak? Truth or Dare, Undercover & Guess It, game seru buat kumpul bareng",
 };
 
 export const metadata: Metadata = {

@@ -44,7 +44,7 @@ export default function HomePage() {
         </Button>
         <Button asChild size="lg" variant="truth">
           <Link href="/tebak-jidat/">
-            <Smartphone /> Tebak Jidat
+            <Smartphone /> Guess It
           </Link>
         </Button>
         <Button asChild variant="outline">

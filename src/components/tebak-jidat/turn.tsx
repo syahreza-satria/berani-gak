@@ -51,6 +51,8 @@ export function TebakJidatTurn({
   const counting = elapsed < COUNTDOWN;
   const left = Math.min(seconds, seconds + COUNTDOWN - elapsed);
   const word = queue[played.length];
+  /** Long names shrink so no single word is wider than the screen. */
+  const longest = Math.max(...(word ?? "").split(" ").map((part) => part.length), 1);
   const finished = left <= 0 || word === undefined;
   useWakeLock();
 
@@ -141,7 +143,8 @@ export function TebakJidatTurn({
         <>
           <p
             data-testid="jidat-word"
-            className="my-auto text-center font-display text-[min(16vw,26vh)] leading-tight font-bold text-balance"
+            className="my-auto text-center font-display leading-tight font-bold text-balance"
+            style={{ fontSize: `min(16vw, 26vh, ${150 / longest}vw)` }}
           >
             {flash === "correct" ? "Benar!" : flash === "skip" ? "Lewat" : word}
           </p>

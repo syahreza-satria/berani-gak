@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { watchErrors } from "./helpers";
 
-test("plays a turn of Tebak Jidat, by tapping and tilting", async ({ page }) => {
+test("plays a turn of Guess It, by tapping and tilting", async ({ page }) => {
   const errors = watchErrors(page);
   await page.clock.install();
   await page.goto("/");
-  await page.getByRole("link", { name: "Tebak Jidat" }).click();
+  await page.getByRole("link", { name: "Guess It" }).click();
   await page.getByRole("button", { name: "30 detik" }).click();
   await page.getByRole("button", { name: "Mulai Main" }).click();
   await expect(page.getByText("Giliran Tim 1")).toBeVisible();

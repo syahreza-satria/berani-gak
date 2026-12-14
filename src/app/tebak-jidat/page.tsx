@@ -18,7 +18,7 @@ export default function TebakJidatPage() {
   if (data?.match) return <TebakJidatPlay match={data.match} />;
 
   return (
-    <PageShell title="Tebak Jidat" actions={<SoundToggle />}>
+    <PageShell title="Guess It" actions={<SoundToggle />}>
       {data === undefined ? <Loading /> : <TebakJidatSetup />}
     </PageShell>
   );

@@ -1,5 +1,5 @@
-/** Words for Tebak Jidat. Safe to extend: used words are remembered by text. */
-export const DECK_IDS = ["hewan", "makanan", "benda", "profesi", "peragakan", "tempat"] as const;
+/** Words for Guess It. Safe to extend: used words are remembered by text. */
+export const DECK_IDS = ["hewan", "makanan", "benda", "profesi", "peragakan", "tempat", "artis"] as const;
 export type DeckId = (typeof DECK_IDS)[number];
 
 export interface Deck {
@@ -58,6 +58,14 @@ export const DECKS: Deck[] = [
     hint: "Lokasi yang dikenal",
     words: list(
       "Sekolah, Kampus, Perpustakaan, Kantin, Pasar, Minimarket, Bank, Rumah sakit, Apotek, Kantor polisi, Stasiun, Terminal, Bandara, Pelabuhan, Pom bensin, Bengkel, Salon, Bioskop, Museum, Kebun binatang, Taman bermain, Kolam renang, Pantai, Gunung, Air terjun, Hutan, Sawah, Danau, Gua, Lapangan, Stadion, Masjid, Hotel, Warung kopi, Restoran, Dapur, Kamar mandi, Pos ronda, Tempat karaoke, Perkemahan",
+    ),
+  },
+  {
+    id: "artis",
+    name: "Artis",
+    hint: "Penyanyi, aktor, komedian",
+    words: list(
+      "Raffi Ahmad, Nagita Slavina, Deddy Corbuzier, Raditya Dika, Sule, Andre Taulany, Komeng, Cak Lontong, Tukul Arwana, Denny Cagur, Kiky Saputri, Ernest Prakasa, Ayu Ting Ting, Inul Daratista, Rhoma Irama, Via Vallen, Happy Asmara, Denny Caknan, Iwan Fals, Ariel Noah, Ahmad Dhani, Judika, Anang Hermansyah, Ashanty, Krisdayanti, Agnez Mo, Raisa, Isyana Sarasvati, Tulus, Afgan, Rossa, Bunga Citra Lestari, Maudy Ayunda, Lyodra, Mahalini, Rizky Febian, Tiara Andini, Nadin Amizah, Bernadya, Yura Yunita, Iqbaal Ramadhan, Vino G. Bastian, Reza Rahadian, Nicholas Saputra, Dian Sastrowardoyo, Chelsea Islan, Prilly Latuconsina, Angga Yunanda, Joe Taslim, Iko Uwais, Luna Maya, Cinta Laura, Syahrini, Baim Wong, Atta Halilintar, Ria Ricis, Taylor Swift, Justin Bieber, Ed Sheeran, Bruno Mars, Billie Eilish, Jungkook BTS, Lisa Blackpink, Jackie Chan, Shah Rukh Khan, Tom Holland",
     ),
   },
 ];

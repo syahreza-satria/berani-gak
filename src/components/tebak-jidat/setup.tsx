@@ -58,7 +58,7 @@ export function TebakJidatSetup() {
               aria-pressed={deck === id}
               onClick={() => setDeck(id)}
               className={cn(
-                "rounded-2xl border-2 p-3 text-left transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring/50",
+                "rounded-2xl border-2 p-3 text-left last:odd:col-span-2 sm:last:odd:col-span-1 transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring/50",
                 deck === id ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card",
               )}
             >

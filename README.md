@@ -50,11 +50,11 @@ Satu orang beda kata. Temukan sebelum terlambat! Untuk **3–20 pemain**.
 4. **Undercover menang** kalau Civilian tinggal satu.
 5. **Mr. White menang sendirian** kalau bisa menebak kata Civilian saat dikeluarkan.
 
-### 🤳 Tebak Jidat
+### 🤳 Guess It
 
 Katanya ada di jidatmu. Bisa tebak? Untuk **2–6 tim**.
 
-1. Pilih kategori: Hewan, Makanan, Benda, Profesi, Peragakan, atau Tempat (**240 kata**).
+1. Pilih kategori: Hewan, Makanan, Benda, Profesi, Peragakan, Tempat, atau Artis (**300+ kata**).
 2. Penebak menempelkan HP di dahi, teman satu tim memberi petunjuk.
 3. Tebakan benar: **tundukkan** HP. Mau lewati: **dongakkan** HP, atau ketuk tombol di layar.
 4. Waktunya 30, 60, atau 90 detik. Skor tertinggi menang.
@@ -148,7 +148,7 @@ IndexedDB adalah sumber data utama, sehingga giliran yang sedang berjalan tidak 
 - **Kartu bawaan:** tambahkan **di akhir** daftar pada [src/data](src/data), lalu naikkan `SEED_VERSION` di
   [seed.ts](src/infrastructure/database/seed.ts). ID kartu ditentukan dari urutannya.
 - **Kata Undercover:** tambahkan di akhir [words.ts](src/data/penyusup/words.ts).
-- **Kata Tebak Jidat:** tambahkan di [words.ts](src/data/tebak-jidat/words.ts).
+- **Kata Guess It:** tambahkan di [words.ts](src/data/tebak-jidat/words.ts).
 - **Logo dan ikon:** ganti [assets/logo.jpeg](assets/logo.jpeg) (kartu di atas, tulisan di bawah), lalu jalankan
   `node scripts/generate-icons.mjs`.
 
