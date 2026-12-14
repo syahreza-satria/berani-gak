@@ -1,121 +1,155 @@
+<div align="center">
+
+<img src="public/logo.webp" alt="Logo Berani Gak?" width="240">
+
 # Berani Gak?
 
-An offline Truth or Dare party game for a group of friends sharing one phone, tablet or laptop.
-No accounts and no server: all game data stays in the browser (IndexedDB).
-The interface and built-in cards are in Indonesian.
+**Game seru buat makrab, nongkrong, dan acara kumpul bareng.**<br>
+Satu HP, satu lingkaran teman, tanpa internet.
 
-## Features
+### [▶ Mainkan sekarang](https://berani-gak.vercel.app)
 
-- Random player picker that never picks the same person twice in a row when others are available.
-- Truth or Dare cards filtered by difficulty and category, with 216 built-in cards in 9 categories. A player may pick Truth at most twice in a row (skips count), then has to take a Dare. The "Dewasa (18+)" category is never preselected.
-- Players can join, leave (soft removal) and come back while a game is running.
-- The running turn survives a refresh or a closed tab.
-- Game history and per-player statistics.
-- Undercover, a second party game on the same device (3–20 players): everyone gets a secret word, except the Undercover, who gets a similar one, and Mr. White, who gets none, then the group votes them out.
-- Background music and sound effects (taps, typing, category choices, page changes, dialogs and every game moment), synthesized in the browser (no audio files), with a mute button.
-- Card and category management, with built-in cards protected from deletion.
-- JSON backup and restore (merge or replace).
-- Installable PWA that works with no internet after the first load.
+Gratis · Tanpa daftar · Tanpa iklan · Bisa offline
 
-## Requirements
+<br>
 
-Node.js 22 or newer.
+<img src="docs/screenshots/beranda.png" alt="Halaman utama" width="200">
+<img src="docs/screenshots/menu-tod.png" alt="Menu Truth or Dare" width="200">
+<img src="docs/screenshots/kartu.png" alt="Kartu Dare yang terbuka" width="200">
+<img src="docs/screenshots/undercover.png" alt="Pemilihan peran di Undercover" width="200">
 
-## Install and develop
+</div>
+
+---
+
+## Ada game apa saja?
+
+### 🃏 Truth or Dare
+
+Jujur atau berani? Pilih salah satu, gak boleh kabur.
+
+1. Masukkan nama pemain, lalu pilih tingkat kesulitan dan kategori kartu.
+2. Acak pemain. Yang terpilih menentukan **Truth** atau **Dare**.
+3. Buka kartunya, lalu jawab atau lakukan. Boleh **Skip** atau **Ganti kartu**.
+4. Truth paling banyak **2 kali berturut-turut**. Setelah itu wajib Dare.
+
+Isinya **216 kartu** dalam **9 kategori**: Persahabatan, Cinta & Gebetan, Lucu, Pribadi, Memalukan, Acak,
+Tantangan, Kreativitas, dan Dewasa (18+). Kategori Dewasa tidak pernah aktif sendiri, harus dipilih dulu.
+
+### 🕵️ Undercover
+
+Satu orang beda kata. Temukan sebelum terlambat! Untuk **3–20 pemain**.
+
+| <img src="public/roles/civilian.webp" alt="Civilian" width="150"> | <img src="public/roles/undercover.webp" alt="Undercover" width="150"> | <img src="public/roles/mr-white.webp" alt="Mr. White" width="150"> |
+| :---: | :---: | :---: |
+| **Civilian**<br>Dapat kata yang sama | **Undercover**<br>Dapat kata yang mirip | **Mr. White**<br>Tidak dapat kata |
+
+1. Oper HP. Tiap pemain melihat katanya sendiri, lalu menyembunyikannya.
+2. Bergiliran memberi satu petunjuk, diskusi, lalu voting siapa yang dikeluarkan.
+3. **Civilian menang** kalau semua Undercover dan Mr. White keluar.
+4. **Undercover menang** kalau Civilian tinggal satu.
+5. **Mr. White menang sendirian** kalau bisa menebak kata Civilian saat dikeluarkan.
+
+## Kenapa asyik dipakai?
+
+| | |
+| --- | --- |
+| 📴 **Bisa offline** | Cocok buat di villa atau gunung yang susah sinyal. |
+| 📱 **Bisa dipasang** | Muncul di layar utama HP seperti aplikasi biasa. |
+| 🎲 **Acak yang adil** | Orang yang sama tidak terpilih dua kali berturut-turut. |
+| 🔊 **Ada musik dan efek suara** | Bisa dimatikan kapan saja. |
+| ✍️ **Kartu bisa ditambah** | Buat kartu dan kategori versi geng kalian sendiri. |
+| 🕘 **Ada riwayat** | Lihat lagi siapa yang paling sering kena. |
+| 💾 **Bisa dicadangkan** | Ekspor dan impor data lewat menu Pengaturan. |
+| 🔒 **Data tetap di HP** | Nama pemain dan isi permainan tidak dikirim ke server mana pun. |
+
+## Siapkan sebelum berangkat
+
+Lakukan ini **selagi masih ada sinyal**:
+
+1. Buka [berani-gak.vercel.app](https://berani-gak.vercel.app) di HP yang akan dipakai.
+2. Pasang lewat menu browser: **Install app** atau **Tambahkan ke Layar Utama**.
+3. Buka aplikasinya dan tunggu sampai muncul tulisan **Siap Offline**.
+4. Coba nyalakan mode pesawat, tutup aplikasinya, lalu buka lagi.
+
+> **Catatan**
+> - Di iPhone, data aplikasi terpasang terpisah dari Safari. Tambahkan kartu buatanmu **setelah** dipasang.
+> - Data bisa hilang kalau data browser dihapus atau memori penuh. Kalau kartumu penting, ekspor cadangannya.
+> - Kalau ada versi baru, aplikasi memberi tahu. Ketuk **Perbarui**, datamu tetap aman.
+
+---
+
+## Untuk developer
+
+Dibuat dengan **Next.js 16** (static export), **React 19**, **TypeScript**, **Tailwind CSS 4**, **Zustand**,
+**Dexie** (IndexedDB), dan **Serwist**. Tidak ada backend dan tidak ada akun.
+
+### Menjalankan di komputer
+
+Butuh Node.js 22 atau lebih baru.
 
 ```bash
+git clone https://github.com/syahreza-satria/berani-gak.git
+cd berani-gak
 npm install
 npm run dev        # http://localhost:3000
 ```
 
-The service worker is **not** active under `npm run dev`. Use a production build to try offline mode.
-
-## Build and preview
+Mode offline **tidak aktif** di `npm run dev`. Untuk mencobanya, pakai hasil build:
 
 ```bash
-npm run build      # static site in out/, plus the service worker
-npm start          # serves out/ on http://localhost:3000
+npm run build      # situs statis di out/, sekaligus service worker
+npm start          # menyajikan out/ di http://localhost:3000
 ```
 
-`npm run build` runs `next build` and then [scripts/build-sw.mjs](scripts/build-sw.mjs), which precaches every
-exported file. Running `next build` on its own produces a site without offline support.
+Jangan hanya menjalankan `next build`, karena service worker dibuat oleh
+[scripts/build-sw.mjs](scripts/build-sw.mjs).
 
-## Checks
+### Pengecekan
 
 ```bash
 npm run typecheck
 npm run lint
-npm test                               # unit and integration tests (Vitest)
-npx playwright install chromium        # once
-npm run build && npm run test:e2e      # browser tests, including offline and update flows
+npm test                               # unit dan integrasi (Vitest)
+npx playwright install chromium        # cukup sekali
+npm run build && npm run test:e2e      # tes browser, termasuk offline dan update
 ```
 
-On Windows, if Vitest fails with `Cannot read properties of undefined (reading 'config')`, the terminal's
-current folder has a lowercase drive letter (`c:\…`). `cd` into the project using `C:\…` and run it again.
+Di Windows, kalau Vitest gagal dengan `Cannot read properties of undefined (reading 'config')`, kemungkinan
+huruf drive di terminal kecil (`c:\…`). Masuk lagi ke folder proyek memakai `C:\…`.
 
-## Deploy
-
-Any static HTTPS host works. **HTTPS is required** for offline mode and installation (`localhost` is the
-only exception, so a phone visiting your laptop's IP over plain HTTP will not work offline).
-
-- **Vercel:** import the repository. [vercel.json](vercel.json) sets the build command and the `out` folder.
-- **Cloudflare Pages:** build command `npm run build`, output directory `out`.
-  [public/_headers](public/_headers) stops `sw.js` from being cached.
-
-The app must be served from the root of a domain, not from a sub-path.
-
-### Speed Insights (Vercel only)
-
-Enable **Speed Insights** in the Vercel project's dashboard, then redeploy. Page speed measurements are sent
-only from Vercel builds while the device is online. Game data is never sent, and query strings are removed.
-
-## Using it offline at the gathering
-
-Do this **before** you lose signal:
-
-1. Open the deployed address on the device you will play on.
-2. Install it: browser menu → **Install app** or **Add to Home Screen**.
-3. Open the installed app and wait for **Siap Offline** on the home screen.
-4. Turn on airplane mode, close the app and reopen it to make sure it starts.
-
-On iOS the installed app keeps its own storage, separate from Safari, so add custom cards after installing.
-Browsers can clear site data when storage is low or when you clear browsing data: export a backup from
-**Pengaturan** if your cards matter to you.
-
-### Updates
-
-A new release downloads in the background and waits. The app shows **Versi baru sudah siap** and only
-reloads when you tap **Perbarui**. Updating replaces cached files and leaves your data alone.
-
-## Architecture
+### Struktur folder
 
 ```text
 src/
-  app/             Screens (Next.js App Router, all statically exported)
-  components/      UI: shadcn/ui primitives, game, players, shared
-  modules/         Business logic per domain
-    game/engine/   Pure functions: player pick, card pick, turn state machine
-    game/services/ Game flow, coordinating the engine with the database
-  infrastructure/  Dexie database, migrations, repositories, service worker
-  data/            Built-in categories and cards
+  app/             Halaman (Next.js App Router, semuanya statis)
+  components/      Tampilan: ui, game, players, penyusup (Undercover), shared
+  modules/         Logika per fitur
+    game/engine/   Fungsi murni: acak pemain, pilih kartu, urutan giliran
+  infrastructure/  Database Dexie, migrasi, repository, service worker, audio
+  data/            Kategori, kartu, dan pasangan kata bawaan
 ```
 
-- IndexedDB is the source of truth. Zustand holds only animation, busy and service worker status.
-- A turn moves through `selecting_player → choosing_type → revealing_content → active_challenge →
-  recording_result`, stored on the session so it can be restored.
-- Each revealed card is copied onto the session, then into history, so later edits never rewrite the past.
+IndexedDB adalah sumber data utama, sehingga giliran yang sedang berjalan tidak hilang saat halaman dimuat ulang.
 
-### Changing data
+### Mengubah data
 
-- **Database shape:** add a new version in
-  [migrations](src/infrastructure/database/migrations/index.ts). Never edit a released one.
-- **Built-in cards:** only append to the lists in [src/data](src/data), then raise `SEED_VERSION` in
-  [seed.ts](src/infrastructure/database/seed.ts). Card IDs are derived from their position.
+- **Bentuk database:** tambahkan versi baru di
+  [migrations](src/infrastructure/database/migrations/index.ts). Jangan ubah versi yang sudah dirilis.
+- **Kartu bawaan:** tambahkan **di akhir** daftar pada [src/data](src/data), lalu naikkan `SEED_VERSION` di
+  [seed.ts](src/infrastructure/database/seed.ts). ID kartu ditentukan dari urutannya.
+- **Kata Undercover:** tambahkan di akhir [words.ts](src/data/penyusup/words.ts).
+- **Logo dan ikon:** ganti [assets/logo.jpeg](assets/logo.jpeg) (kartu di atas, tulisan di bawah), lalu jalankan
+  `node scripts/generate-icons.mjs`.
 
-## Build notes
+### Deploy
 
-- Next.js 16.5 on Windows writes some route data files under folder names the browser does not request.
-  `build-sw.mjs` renames them; on Linux and macOS that step does nothing.
-- Fonts (Fredoka, Nunito) are downloaded during the build and served locally.
-- The home logo and app icons are generated from [assets/logo.jpeg](assets/logo.jpeg). After changing it, run
-  `node scripts/generate-icons.mjs`; the script assumes the same layout (cards above, lettering below).
+Bisa di hosting statis mana pun yang memakai **HTTPS** (wajib untuk offline dan pemasangan), dan aplikasinya
+harus berada di root domain.
+
+- **Vercel:** impor repositori. Pengaturannya sudah ada di [vercel.json](vercel.json).
+- **Cloudflare Pages:** build command `npm run build`, output directory `out`. File
+  [public/_headers](public/_headers) mencegah `sw.js` di-cache.
+
+Di Vercel, **Speed Insights** bisa diaktifkan dari dashboard lalu deploy ulang. Yang dikirim hanya data
+kecepatan halaman saat online, tanpa data permainan.
