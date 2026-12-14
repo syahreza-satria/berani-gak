@@ -15,7 +15,10 @@ import { services } from "@/modules/services";
 
 const STEPS: ReactNode[] = [
   "Satu orang dari tim yang dapat giliran menempelkan HP di dahi, layarnya menghadap teman-teman.",
-  "Teman satu tim memberi petunjuk tanpa menyebut katanya.",
+  "Penebak bertanya untuk mencari tahu kata di dahinya, misalnya \"Aku manusia?\"",
+  <>
+    Teman satu tim hanya boleh menjawab <b>Iya</b>, <b>Tidak</b>, atau <b>Hampir</b>. Dilarang menyebut katanya.
+  </>,
   <>
     Tebakan benar: <b>tundukkan</b> HP. Mau lewati: <b>dongakkan</b> HP. Tombol di layar juga bisa diketuk.
   </>,

@@ -135,7 +135,7 @@ export function TebakJidatPlay({ match }: { match: Match }) {
               Ronde {roundOf(match)} · {deck.name} · {match.seconds} detik
             </p>
             <p className="font-display text-4xl font-bold">Giliran Tim {team + 1}</p>
-            <p className="text-muted-foreground">Pilih satu penebak, lalu berikan HP-nya.</p>
+            <p className="text-muted-foreground">Penebak yang bertanya. Tim cuma jawab Iya, Tidak, atau Hampir.</p>
           </div>
           <Button data-sfx="start" size="lg" className="w-full" onClick={begin} disabled={busy}>
             <Play /> Siap, Mulai!

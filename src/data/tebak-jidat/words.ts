@@ -46,8 +46,8 @@ export const DECKS: Deck[] = [
   },
   {
     id: "peragakan",
-    name: "Peragakan",
-    hint: "Petunjuknya pakai gerakan",
+    name: "Aktivitas",
+    hint: "Kegiatan dan kejadian",
     words: list(
       "Sikat gigi, Mandi, Keramas, Menyetrika, Mencuci baju, Menyapu, Memasak, Mengupas bawang, Makan pedas, Meniup lilin, Tidur mendengkur, Bangun kesiangan, Selfie, Main gitar, Main drum, Joget dangdut, Senam, Push up, Lompat tali, Berenang, Memancing, Memanah, Bulu tangkis, Sepak bola, Naik motor, Menyetir mobil, Mendorong mobil mogok, Naik tangga, Dikejar anjing, Digigit nyamuk, Kesetrum, Kebelet pipis, Sakit gigi, Menahan bersin, Kedinginan, Memanjat pohon, Mendayung, Menimang bayi, Upacara bendera, Mencari sinyal",
     ),
@@ -62,10 +62,10 @@ export const DECKS: Deck[] = [
   },
   {
     id: "artis",
-    name: "Artis",
-    hint: "Penyanyi, aktor, komedian",
+    name: "Artis & Influencer",
+    hint: "Penyanyi, TikTok, streamer",
     words: list(
-      "Raffi Ahmad, Nagita Slavina, Deddy Corbuzier, Raditya Dika, Sule, Andre Taulany, Komeng, Cak Lontong, Tukul Arwana, Denny Cagur, Kiky Saputri, Ernest Prakasa, Ayu Ting Ting, Inul Daratista, Rhoma Irama, Via Vallen, Happy Asmara, Denny Caknan, Iwan Fals, Ariel Noah, Ahmad Dhani, Judika, Anang Hermansyah, Ashanty, Krisdayanti, Agnez Mo, Raisa, Isyana Sarasvati, Tulus, Afgan, Rossa, Bunga Citra Lestari, Maudy Ayunda, Lyodra, Mahalini, Rizky Febian, Tiara Andini, Nadin Amizah, Bernadya, Yura Yunita, Iqbaal Ramadhan, Vino G. Bastian, Reza Rahadian, Nicholas Saputra, Dian Sastrowardoyo, Chelsea Islan, Prilly Latuconsina, Angga Yunanda, Joe Taslim, Iko Uwais, Luna Maya, Cinta Laura, Syahrini, Baim Wong, Atta Halilintar, Ria Ricis, Taylor Swift, Justin Bieber, Ed Sheeran, Bruno Mars, Billie Eilish, Jungkook BTS, Lisa Blackpink, Jackie Chan, Shah Rukh Khan, Tom Holland",
+      "Windah Basudara, Reza Arap, Jess No Limit, MiawAug, Frost Diamond, Jerome Polin, Fadil Jaidi, Keanu Agl, Tanboy Kun, Nessie Judge, Sisca Kohl, Willie Salim, Jessica Jane, Livy Renata, Praz Teguh, Erika Richardo, Vilmei, Ferry Irwandi, Nadia Omara, Brandon Kent, Fuji, Ria Ricis, Atta Halilintar, IShowSpeed, MrBeast, Khaby Lame, Kai Cenat, Raisa, Tulus, Nadin Amizah, Bernadya, Mahalini, Lyodra, Tiara Andini, Ziva Magnolya, Rizky Febian, Hindia, Sal Priadi, Nadhif Basalamah, Idgitaf, Salma Salsabil, Ghea Indrawari, Juicy Luicy, Denny Caknan, Happy Asmara, Iqbaal Ramadhan, Angga Yunanda, Jefri Nichol, Prilly Latuconsina, Maudy Ayunda, Reza Rahadian, Raffi Ahmad, Nagita Slavina, Deddy Corbuzier, Raditya Dika, Sule, Andre Taulany, Komeng, Kiky Saputri, Ayu Ting Ting, Taylor Swift, Billie Eilish, Olivia Rodrigo, Sabrina Carpenter, Justin Bieber, Bruno Mars, Jungkook BTS, Jennie Blackpink, Lisa Blackpink, Zendaya, Tom Holland",
     ),
   },
 ];

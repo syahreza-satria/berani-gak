@@ -54,10 +54,11 @@ Satu orang beda kata. Temukan sebelum terlambat! Untuk **3–20 pemain**.
 
 Katanya ada di jidatmu. Bisa tebak? Untuk **2–6 tim**.
 
-1. Pilih kategori: Hewan, Makanan, Benda, Profesi, Peragakan, Tempat, atau Artis (**300+ kata**).
-2. Penebak menempelkan HP di dahi, teman satu tim memberi petunjuk.
-3. Tebakan benar: **tundukkan** HP. Mau lewati: **dongakkan** HP, atau ketuk tombol di layar.
-4. Waktunya 30, 60, atau 90 detik. Skor tertinggi menang.
+1. Pilih kategori: Hewan, Makanan, Benda, Profesi, Aktivitas, Tempat, atau Artis & Influencer (**300+ kata**).
+2. Penebak menempelkan HP di dahi, lalu **bertanya** untuk mencari tahu katanya.
+3. Teman satu tim hanya boleh menjawab **Iya**, **Tidak**, atau **Hampir**.
+4. Tebakan benar: **tundukkan** HP. Mau lewati: **dongakkan** HP, atau ketuk tombol di layar.
+5. Waktunya 30, 60, atau 90 detik. Skor tertinggi menang.
 
 ## Kenapa asyik dipakai?
 
