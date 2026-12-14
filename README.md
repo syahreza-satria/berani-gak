@@ -50,6 +50,15 @@ Satu orang beda kata. Temukan sebelum terlambat! Untuk **3–20 pemain**.
 4. **Undercover menang** kalau Civilian tinggal satu.
 5. **Mr. White menang sendirian** kalau bisa menebak kata Civilian saat dikeluarkan.
 
+### 🤳 Tebak Jidat
+
+Katanya ada di jidatmu. Bisa tebak? Untuk **2–6 tim**.
+
+1. Pilih kategori: Hewan, Makanan, Benda, Profesi, Peragakan, atau Tempat (**240 kata**).
+2. Penebak menempelkan HP di dahi, teman satu tim memberi petunjuk.
+3. Tebakan benar: **tundukkan** HP. Mau lewati: **dongakkan** HP, atau ketuk tombol di layar.
+4. Waktunya 30, 60, atau 90 detik. Skor tertinggi menang.
+
 ## Kenapa asyik dipakai?
 
 | | |
@@ -123,7 +132,7 @@ huruf drive di terminal kecil (`c:\…`). Masuk lagi ke folder proyek memakai `C
 ```text
 src/
   app/             Halaman (Next.js App Router, semuanya statis)
-  components/      Tampilan: ui, game, players, penyusup (Undercover), shared
+  components/      Tampilan: ui, game, players, penyusup (Undercover), tebak-jidat, shared
   modules/         Logika per fitur
     game/engine/   Fungsi murni: acak pemain, pilih kartu, urutan giliran
   infrastructure/  Database Dexie, migrasi, repository, service worker, audio
@@ -139,6 +148,7 @@ IndexedDB adalah sumber data utama, sehingga giliran yang sedang berjalan tidak 
 - **Kartu bawaan:** tambahkan **di akhir** daftar pada [src/data](src/data), lalu naikkan `SEED_VERSION` di
   [seed.ts](src/infrastructure/database/seed.ts). ID kartu ditentukan dari urutannya.
 - **Kata Undercover:** tambahkan di akhir [words.ts](src/data/penyusup/words.ts).
+- **Kata Tebak Jidat:** tambahkan di [words.ts](src/data/tebak-jidat/words.ts).
 - **Logo dan ikon:** ganti [assets/logo.jpeg](assets/logo.jpeg) (kartu di atas, tulisan di bawah), lalu jalankan
   `node scripts/generate-icons.mjs`.
 

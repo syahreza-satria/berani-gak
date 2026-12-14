@@ -9,6 +9,7 @@ import { createPlayerService } from "./players/service";
 import { createSessionService } from "./sessions/service";
 import { createBackupService } from "./settings/backup/service";
 import { createSettingsService } from "./settings/service";
+import { createTebakJidatService } from "./tebak-jidat/service";
 
 export function createServices(database: TruthOrDareDatabase, random: RandomSource = defaultRandom) {
   return {
@@ -20,6 +21,7 @@ export function createServices(database: TruthOrDareDatabase, random: RandomSour
     history: createHistoryService(database),
     settings: createSettingsService(database),
     penyusup: createPenyusupService(database, random),
+    tebakJidat: createTebakJidatService(database, random),
     backup: createBackupService(database),
   };
 }

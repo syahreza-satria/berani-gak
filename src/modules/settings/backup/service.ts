@@ -3,13 +3,14 @@ import { buildSeedContents, categoriesAddedSince, ensureSeeded, SEED_VERSION, SE
 import { AppError, validate } from "@/lib/errors";
 import { nowIso } from "@/lib/ids";
 import { PENYUSUP_GAME_KEY } from "@/modules/penyusup/service";
+import { JIDAT_GAME_KEY } from "@/modules/tebak-jidat/service";
 import type { Content } from "@/modules/content/types";
 import type { GameSession } from "@/modules/sessions/types";
 import { BACKUP_APP_ID, BACKUP_VERSION, backupSchema, type Backup } from "./schema";
 
 export const PRE_IMPORT_BACKUP_KEY = "pre_import_backup";
 /** Device-local bookkeeping that never travels in a backup file. */
-const LOCAL_KEYS = new Set([PRE_IMPORT_BACKUP_KEY, SEED_VERSION_KEY, PENYUSUP_GAME_KEY]);
+const LOCAL_KEYS = new Set([PRE_IMPORT_BACKUP_KEY, SEED_VERSION_KEY, PENYUSUP_GAME_KEY, JIDAT_GAME_KEY]);
 
 export type ImportMode = "merge" | "replace";
 

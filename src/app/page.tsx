@@ -1,6 +1,6 @@
 "use client";
 
-import { Settings, Sparkles, VenetianMask } from "lucide-react";
+import { Settings, Smartphone, Sparkles, VenetianMask } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,6 +40,11 @@ export default function HomePage() {
         <Button asChild size="lg" variant="secondary">
           <Link href="/penyusup/">
             <VenetianMask /> Undercover
+          </Link>
+        </Button>
+        <Button asChild size="lg" variant="truth">
+          <Link href="/tebak-jidat/">
+            <Smartphone /> Tebak Jidat
           </Link>
         </Button>
         <Button asChild variant="outline">
