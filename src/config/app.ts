@@ -1,7 +1,7 @@
 export const APP_CONFIG = {
   name: "Berani Gak?",
   shortName: "Berani Gak?",
-  description: "Berani Gak? Permainan Truth or Dare tanpa internet, cukup satu perangkat bareng-bareng.",
+  description: "Berani Gak? Truth or Dare, Undercover, dan Tebak Jidat. Tanpa internet, cukup satu perangkat bareng-bareng.",
   version: "1.0.0",
   themeColor: "#6425d0",
   backgroundColor: "#fffaf2",
